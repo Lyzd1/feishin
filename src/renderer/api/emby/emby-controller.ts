@@ -1229,7 +1229,7 @@ export const EmbyController: EmbyControllerEndpoint = {
         }).getSongList({
             query: {
                 Fields: 'Genres,DateCreated,MediaSources,ParentId,Tags,DatePlayed,AlbumPrimaryImageTag',
-                GenreIds: query.genre ? query.genre : undefined,
+                GenreIds: query.genre?.id,
                 IncludeItemTypes: 'Audio',
                 Limit: query.limit,
                 ParentId: musicLibraryId,
