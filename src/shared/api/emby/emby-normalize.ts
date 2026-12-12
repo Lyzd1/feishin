@@ -60,6 +60,7 @@ const extractAudioMetadata = (mediaSources: any[]) => {
             bitDepth: null,
             bitRate: 0,
             channels: null,
+            codec: null,
             sampleRate: null,
         };
     }
@@ -68,6 +69,7 @@ const extractAudioMetadata = (mediaSources: any[]) => {
         bitDepth: audioStream.BitDepth ?? null,
         bitRate: audioStream.BitRate ?? 0,
         channels: audioStream.Channels ?? null,
+        codec: audioStream.Codec ?? null,
         sampleRate: audioStream.SampleRate ?? null,
     };
 };
@@ -88,13 +90,13 @@ const getTags = (item: { Tags?: string[] }): null | Record<string, string[]> => 
 const embyPremiereFields = (item: {
     PremiereDate?: string;
     ProductionYear?: number;
-}): { originalYear: number; releaseDate: null | string; releaseYear: null | number } => {
+}): { originalYear: null | number; releaseDate: null | string; releaseYear: null | number } => {
     const premiere = parsePartialIsoDateFromApi(item.PremiereDate ?? null);
     const prodYear = coerceYear(item.ProductionYear);
-    const releaseYear: null | number =
-        premiere.year > 0 ? premiere.year : prodYear > 0 ? prodYear : null;
-    const releaseDate = premiere.date ?? (prodYear > 0 ? String(prodYear) : null);
-    const originalYear = premiere.year > 0 ? premiere.year : prodYear;
+    const fallbackYear = prodYear && prodYear > 0 ? prodYear : null;
+    const releaseYear: null | number = premiere.year > 0 ? premiere.year : fallbackYear;
+    const releaseDate = premiere.date ?? (fallbackYear !== null ? String(fallbackYear) : null);
+    const originalYear = premiere.year > 0 ? premiere.year : fallbackYear;
 
     return { originalYear, releaseDate, releaseYear };
 };
@@ -109,7 +111,7 @@ const normalizeSong = (
     void _imageSize;
 
     const audioMetadata = extractAudioMetadata(item.MediaSources || []);
-    const { releaseDate, releaseYear } = embyPremiereFields(item);
+    const { originalYear, releaseDate, releaseYear } = embyPremiereFields(item);
 
     return {
         _itemType: LibraryItem.SONG,
@@ -139,8 +141,10 @@ const normalizeSong = (
             })) ?? [],
         bitDepth: audioMetadata.bitDepth,
         bitRate: audioMetadata.bitRate,
+        blurHash: null,
         bpm: null,
         channels: audioMetadata.channels,
+        codec: audioMetadata.codec,
         comment: null,
         compilation: null,
         container: item.MediaSources?.[0]?.Container || null,
@@ -150,6 +154,7 @@ const normalizeSong = (
         discSubtitle: null,
         duration: item.RunTimeTicks ? item.RunTimeTicks / 10000 : 0,
         explicitStatus: null,
+        folderId: null,
         gain: null,
         genres:
             (item.GenreItems?.map((entry) => ({
@@ -163,11 +168,18 @@ const normalizeSong = (
         imageId: getSongImageId(item),
         imageUrl: null,
         lastPlayedAt: item.DatePlayed ? new Date(item.DatePlayed).toISOString() : null,
+        libraryId: null,
+        libraryName: null,
         lyrics: null,
         mbzAlbumId: null,
+        mbzAlbumType: null,
         mbzRecordingId: null,
+        mbzReleaseGroupId: null,
         mbzTrackId: null,
+        missing: null,
         name: item.Name,
+        originalDate: releaseDate,
+        originalYear,
         participants: null, // Emby does not have a 'People' field in the same way
         path: item.MediaSources?.[0]?.Path || null,
         peak: null,
@@ -179,6 +191,7 @@ const normalizeSong = (
         size: item.MediaSources?.[0]?.Size ?? 0,
         sortName: item.SortName ?? item.Name,
         tags: getTags(item),
+        thumbHash: null,
         trackNumber: item.IndexNumber ?? 1,
         trackSubtitle: null,
         updatedAt: item.DateCreated ?? '',
@@ -222,10 +235,14 @@ const normalizeAlbum = async (
                 userRating: null,
             })) ?? [],
 
+        blurHash: null,
         comment: null,
         createdAt: item.DateCreated ?? '',
+        discs: null,
+        dominantColor: null,
         duration: item.RunTimeTicks ? item.RunTimeTicks / 10000 : 0,
         explicitStatus: null,
+        gain: null,
         genres:
             (item.GenreItems?.map((entry) => ({
                 _itemType: LibraryItem.GENRE,
@@ -241,11 +258,14 @@ const normalizeAlbum = async (
         lastPlayedAt: item.DatePlayed ? new Date(item.DatePlayed).toISOString() : null,
         mbzId: null,
         mbzReleaseGroupId: null,
+        missing: null,
         name: item.Name,
         originalDate: null,
         originalYear,
         participants: null,
+        peak: null,
         playCount: item.UserData?.PlayCount || 0,
+        ratedAt: null,
         recordLabels: [],
         releaseDate,
         releaseType: null,
@@ -255,7 +275,9 @@ const normalizeAlbum = async (
         songCount: item.Songs?.length ?? item.ChildCount ?? null,
         songs: item.Songs?.map((song) => normalizeSong(song, server, deviceId, imageSize)),
         sortName: item.SortName ?? item.Name,
+        starredAt: null,
         tags: getTags(item),
+        thumbHash: null,
         // Emby does not report per-track year ranges on the album payload.
         trackYearRange: null,
         updatedAt: (item?.DateLastMediaAdded || item.DateCreated) ?? '',
@@ -292,6 +314,8 @@ const normalizeAlbumArtist = (
         _serverType: ServerType.EMBY,
         albumCount: item.AlbumCount ?? null,
         biography: item.Overview || null,
+        blurHash: null,
+        dominantColor: null,
         duration: item.RunTimeTicks ? item.RunTimeTicks / 10000 : 0,
         genres:
             (item.GenreItems?.map((entry) => ({
@@ -306,10 +330,14 @@ const normalizeAlbumArtist = (
         imageUrl: null,
         lastPlayedAt: null,
         mbz: null,
+        missing: null,
         name: item.Name,
         playCount: item.UserData?.PlayCount || 0,
+        ratedAt: null,
         similarArtists,
         songCount: item.SongCount ?? null,
+        starredAt: null,
+        thumbHash: null,
         userFavorite: item.UserData?.IsFavorite || false,
         userRating: item.UserData?.Rating || null,
     };
