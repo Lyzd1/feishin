@@ -29,7 +29,14 @@ const DesktopLyricsSettingsWindow = () => {
     }, []);
     return (
         <MantineProvider forceColorScheme={mode} theme={theme}>
-            <Box h="100vh" p="md" style={{ overflow: 'auto' }}>
+            <Box
+                h="100vh"
+                p="md"
+                style={{
+                    backgroundColor: 'var(--theme-colors-background)',
+                    overflow: 'auto',
+                }}
+            >
                 <DesktopLyricsSettingsSection compact />
             </Box>
             <Notifications position="bottom-center" />
@@ -54,4 +61,8 @@ const SettingsSurface = () => {
     return ready ? <DesktopLyricsSettingsWindow /> : null;
 };
 
+// index.html hardcodes a black body background; this surface has no element
+// repainting the theme background, so override it here like the lyrics window does.
+document.documentElement.style.backgroundColor = 'var(--theme-colors-background)';
+document.body.style.backgroundColor = 'var(--theme-colors-background)';
 createRoot(document.getElementById('root')!).render(<SettingsSurface />);
