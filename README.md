@@ -2,6 +2,11 @@
 
 # Feishin
 
+> **本仓库是 Feishin 的融合修改版（Lyzd1 fork）**：在官方最新开发版基础上并入两个社区特性 ——
+> **Emby 服务器支持** 与 **桌面歌词浮窗**。融合说明、底座选择依据、冲突处理与已知限制见
+> [`docs/FUSION-EMBY-DESKTOP-LYRICS.md`](docs/FUSION-EMBY-DESKTOP-LYRICS.md)。
+> 官方原版请见 [jeffvli/feishin](https://github.com/jeffvli/feishin)。
+
   <p align="center">
     <a href="https://github.com/jeffvli/feishin/blob/main/LICENSE">
       <img src="https://img.shields.io/github/license/jeffvli/feishin?style=flat-square&color=brightgreen"
