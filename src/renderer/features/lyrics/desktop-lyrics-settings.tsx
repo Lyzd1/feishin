@@ -681,10 +681,7 @@ export const DesktopLyricsSettingsSection = ({ compact = false }: { compact?: bo
         for (const key of (settings[role].fontGradient
             ? ['fontGradientTop', 'fontGradientColor', 'outlineColor']
             : ['fontColor', 'outlineColor']) as (
-            | 'fontColor'
-            | 'fontGradientColor'
-            | 'fontGradientTop'
-            | 'outlineColor'
+            'fontColor' | 'fontGradientColor' | 'fontGradientTop' | 'outlineColor'
         )[]) {
             const colorId = `${role}.${key}`;
             add(
