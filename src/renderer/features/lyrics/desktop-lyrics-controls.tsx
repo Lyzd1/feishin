@@ -1,6 +1,7 @@
 import type { DesktopLyricsState } from '/@/shared/types/desktop-lyrics';
 
 import isElectron from 'is-electron';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './desktop-lyrics-controls.module.css';
@@ -34,6 +35,17 @@ export const DesktopLyricsControls = ({
 }) => {
     const { t } = useTranslation();
     const { locked, open, wayland } = useDesktopLyricsState();
+    const [showLockedHint, setShowLockedHint] = useState(false);
+    useEffect(() => {
+        if (!recovery || !locked) {
+            setShowLockedHint(false);
+            return;
+        }
+        // Show the banner briefly, then leave only the compact unlock control.
+        setShowLockedHint(true);
+        const timer = setTimeout(() => setShowLockedHint(false), 5000);
+        return () => clearTimeout(timer);
+    }, [locked, recovery]);
     if (!isElectron() || (recovery && !locked)) {
         return null;
     }
@@ -51,7 +63,8 @@ export const DesktopLyricsControls = ({
                   }),
         );
     if (recovery) {
-        return (
+        if (!locked) return null;
+        return showLockedHint ? (
             <Group
                 className={styles.recovery}
                 gap="xs"
@@ -68,6 +81,18 @@ export const DesktopLyricsControls = ({
                     {t('desktopLyrics.unlockShort')}
                 </Button>
             </Group>
+        ) : (
+            <ActionIcon
+                aria-label={t('desktopLyrics.unlock')}
+                className={styles.recovery}
+                icon="lock"
+                iconProps={{ size: 'lg' }}
+                onClick={() => run(() => api.setLocked(false))}
+                size="sm"
+                stopsPropagation
+                tooltip={{ label: t('desktopLyrics.unlock'), openDelay: 0 }}
+                variant="subtle"
+            />
         );
     }
     if (iconOnly) {
