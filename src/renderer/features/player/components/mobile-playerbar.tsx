@@ -113,6 +113,8 @@ export const MobilePlayerbar = () => {
                                                     : currentSong.imageId
                                             }
                                             itemType={LibraryItem.SONG}
+                                            serverId={currentSong._serverId}
+                                            src={currentSong.imageUrl}
                                             thumbHash={isRadioActive ? null : currentSong.thumbHash}
                                             type="table"
                                         />

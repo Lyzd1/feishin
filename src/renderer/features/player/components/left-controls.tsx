@@ -177,6 +177,7 @@ export const LeftControls = () => {
                                             id={currentSong?.imageId}
                                             itemType={LibraryItem.SONG}
                                             serverId={currentSong?._serverId}
+                                            src={currentSong?.imageUrl}
                                             thumbHash={currentSong?.thumbHash}
                                             type="table"
                                         />
