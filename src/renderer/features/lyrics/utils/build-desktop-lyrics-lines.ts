@@ -6,6 +6,9 @@ import {
     normalizeLyrics,
 } from '/@/renderer/features/lyrics/api/lyrics-utils';
 
+// Timed placeholder rows carry no text and would otherwise clear the desktop lyrics.
+const hasText = (text: string) => text.replace(/_\s*BREAK\s*_/g, '').trim() !== '';
+
 // Consume the same converted/translated results as the original lyric renderer.
 export const buildDesktopLyricsLines = ({
     furiganaLyrics,
@@ -45,13 +48,13 @@ export const buildDesktopLyricsLines = ({
                               : romanized?.[index]?.text
                           )?.replace(/_\s*BREAK\s*_/g, '_BREAK_') ?? '',
                   }))
-                  .filter((line) => Number.isFinite(line.startMs))
+                  .filter((line) => Number.isFinite(line.startMs) && hasText(line.text))
                   .sort((a, b) => a.startMs - b.startMs)
             : undefined;
     return {
         lines: converted
             .map(({ startMs, text }) => ({ startMs, text: text ?? '' }))
-            .filter((line) => Number.isFinite(line.startMs))
+            .filter((line) => Number.isFinite(line.startMs) && hasText(line.text))
             .sort((a, b) => a.startMs - b.startMs),
         romajiLines: romajiLines?.some((line) => line.text) ? romajiLines : undefined,
         translationLines: translationLines.length ? translationLines : undefined,

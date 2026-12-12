@@ -74,17 +74,19 @@ export const getDesktopLyricsPair = (
     }
     const translated = (entry: [number, string[]]) =>
         snapshot.translationLines?.find((line) => line.startMs === entry[0])?.text;
+    const visibleEntries = entries.map((entry) =>
+        getVisibleDesktopLyrics(entry[1], settings, translated(entry)),
+    );
+    // Skip whole groups without any text so timed placeholders keep the previous line.
+    const valid = visibleEntries.map((lines) => lines.some((text) => text.trim() !== ''));
+    if (!valid.some(Boolean)) return [[], []];
+    let current = index;
+    while (current >= 0 && !valid[current]) current -= 1;
+    let next = index + 1;
+    while (next < entries.length && !valid[next]) next += 1;
     return [
-        entries[index]
-            ? getVisibleDesktopLyrics(entries[index][1], settings, translated(entries[index]))
-            : [snapshot.title],
-        settings.singleLine
-            ? []
-            : getVisibleDesktopLyrics(
-                  entries[index + 1]?.[1] ?? [],
-                  settings,
-                  entries[index + 1] ? translated(entries[index + 1]) : undefined,
-              ),
+        current >= 0 ? visibleEntries[current] : [snapshot.title],
+        settings.singleLine ? [] : next < entries.length ? visibleEntries[next] : [],
     ];
 };
 
