@@ -1,0 +1,19 @@
+name: Build Windows
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: emby-desktop-lyrics
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install
+      - run: pnpm run publish:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
