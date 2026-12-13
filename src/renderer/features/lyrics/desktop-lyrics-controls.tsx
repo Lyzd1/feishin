@@ -1,7 +1,7 @@
 import type { DesktopLyricsState } from '/@/shared/types/desktop-lyrics';
 
 import isElectron from 'is-electron';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './desktop-lyrics-controls.module.css';
@@ -34,18 +34,46 @@ export const DesktopLyricsControls = ({
     recovery?: boolean;
 }) => {
     const { t } = useTranslation();
-    const { locked, open, wayland } = useDesktopLyricsState();
+    const { locked, open, restored, wayland } = useDesktopLyricsState();
     const [showLockedHint, setShowLockedHint] = useState(false);
+    const previousLocked = useRef(locked);
+    const wasRestored = useRef(false);
     useEffect(() => {
-        if (!recovery || !locked) {
+        if (!recovery) {
+            // Icon/button controls live outside the recovery banner path.
             setShowLockedHint(false);
+            previousLocked.current = locked;
+            wasRestored.current = restored;
             return;
         }
-        // Show the banner briefly, then disappear entirely.
-        setShowLockedHint(true);
-        const timer = setTimeout(() => setShowLockedHint(false), 5000);
-        return () => clearTimeout(timer);
-    }, [locked, recovery]);
+        if (!restored) {
+            // restore() has not resolved; the inherited lock may arrive before it does.
+            setShowLockedHint(false);
+            previousLocked.current = locked;
+            wasRestored.current = false;
+            return;
+        }
+        if (!wasRestored.current) {
+            // First update after restore() is a baseline, not a lock action.
+            setShowLockedHint(false);
+            wasRestored.current = true;
+            previousLocked.current = locked;
+            return;
+        }
+        if (!locked) {
+            setShowLockedHint(false);
+            previousLocked.current = false;
+            return;
+        }
+        if (!previousLocked.current) {
+            // Only a false -> true transition is a real lock action; show briefly.
+            previousLocked.current = true;
+            setShowLockedHint(true);
+            const timer = setTimeout(() => setShowLockedHint(false), 5000);
+            return () => clearTimeout(timer);
+        }
+        previousLocked.current = true;
+    }, [locked, recovery, restored]);
     if (!isElectron() || (recovery && !locked)) {
         return null;
     }

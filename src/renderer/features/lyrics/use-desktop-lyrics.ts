@@ -19,6 +19,7 @@ import {
     getOverlayLayerKey,
 } from '/@/renderer/features/lyrics/api/lyrics-utils';
 import {
+    setDesktopLyricsRestored,
     updateDesktopLyricsState,
     useDesktopLyricsState,
 } from '/@/renderer/features/lyrics/desktop-lyrics.store';
@@ -137,7 +138,11 @@ export const useDesktopLyrics = () => {
                 title: i18n.t('desktopLyrics.title'),
                 unlock: i18n.t('desktopLyrics.unlock'),
             })
-            .then(updateDesktopLyricsState)
+            .then((restoredState) => {
+                updateDesktopLyricsState(restoredState);
+                // Mark after the state lands so the first locked value counts as a baseline.
+                setDesktopLyricsRestored(true);
+            })
             .catch((error) => logger.error('Failed to restore desktop lyrics state', { error }));
         return unsubscribe;
     }, []);
