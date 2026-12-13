@@ -22,6 +22,19 @@
                 }
             })();
         </script>
+        <script>
+            // The desktop lyrics window loads this same document. Make the root
+            // transparent before the body is parsed, otherwise the hardcoded black
+            // body background flashes until the renderer module boots.
+            (function () {
+                if (new URLSearchParams(window.location.search).get('desktopLyrics') === '1') {
+                    var style = document.createElement('style');
+                    style.textContent = 'html, body { background: transparent !important; }';
+                    document.head.appendChild(style);
+                    document.documentElement.style.backgroundColor = 'transparent';
+                }
+            })();
+        </script>
     </head>
 
     <body style="background-color: #000">

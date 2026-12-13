@@ -54,6 +54,10 @@ export function initDesktopLyrics(
     let hoverTimer: ReturnType<typeof setInterval> | undefined;
     let topTimer: ReturnType<typeof setInterval> | undefined;
     let previousHovered: boolean | undefined;
+    // Window that is loaded but not yet shown. Set before loading, cleared once the
+    // renderer reports its first commit or the fallback fires.
+    let readyWindow: BrowserWindow | null = null;
+    let showFallback: ReturnType<typeof setTimeout> | undefined;
     const loadSurface = (target: BrowserWindow, query: Record<string, string>) => {
         if (process.env.ELECTRON_RENDERER_URL) {
             const url = new URL(process.env.ELECTRON_RENDERER_URL);
@@ -192,6 +196,9 @@ export function initDesktopLyrics(
         sendSnapshot();
     };
     const dispose = () => {
+        clearTimeout(showFallback);
+        showFallback = undefined;
+        readyWindow = null;
         if (window && !window.isDestroyed() && window.isVisible()) {
             try {
                 savePosition?.();
@@ -212,6 +219,11 @@ export function initDesktopLyrics(
         }
     };
     const close = () => {
+        // Abort a pending first show: a renderer that becomes ready after the user
+        // closed the overlay must not reveal it again.
+        clearTimeout(showFallback);
+        showFallback = undefined;
+        readyWindow = null;
         rememberOpen(false);
         // Persist the last position while the window still exists, then hide it. The
         // window stays alive so reopening does not recreate a transparent surface.
@@ -546,6 +558,12 @@ export function initDesktopLyrics(
             setLocked(store.get('desktop_lyrics_locked') === true);
             // Reapply the topmost band dropped by close() before revealing the window.
             restoreOnTop();
+            if (readyWindow === window) {
+                // First open is still waiting for the renderer's first commit; the
+                // pending ready IPC or fallback will reveal it.
+                rememberOpen(true);
+                return state;
+            }
             showSurface(window, true);
             rememberOpen(true);
             return state;
@@ -629,7 +647,6 @@ export function initDesktopLyrics(
         };
         screen.on('display-metrics-changed', displayMetricsChanged);
         let positionTimer: ReturnType<typeof setTimeout> | undefined;
-        let showFallback: ReturnType<typeof setTimeout> | undefined;
         let pendingBounds: Electron.Rectangle | undefined = state.wayland
             ? undefined
             : lyricsWindow.getBounds();
@@ -668,9 +685,10 @@ export function initDesktopLyrics(
         });
         lyricsWindow.on('close', flushPosition);
         lyricsWindow.once('ready-to-show', () => {
-            clearTimeout(showFallback);
-            showFallback = undefined;
-            showSurface(lyricsWindow);
+            // The first content frame is not enough: the lyrics chunk may still be
+            // loading and the hardcoded body background would be visible. Only record
+            // the event; 'desktop-lyrics-ready' from the renderer releases the show.
+            log.info('Desktop lyrics window is ready to show');
         });
         lyricsWindow.on('closed', () => {
             // destroy() skips close; flush the last move snapshot without reading a dead window.
@@ -680,6 +698,7 @@ export function initDesktopLyrics(
             stopTimers();
             // A late closed event from an earlier window must not clear a reused one.
             if (window !== lyricsWindow) return;
+            if (readyWindow === lyricsWindow) readyWindow = null;
             savePosition = undefined;
             window = null;
             settingsWindow?.destroy();
@@ -700,15 +719,26 @@ export function initDesktopLyrics(
         try {
             // Apply before showing, so reopening a locked overlay never briefly intercepts clicks.
             setLocked(store.get('desktop_lyrics_locked') === true);
-            // Show only after the renderer has painted a transparent first frame.
+            // Arm the ready gate before loading: the renderer may report before
+            // loadSurface resolves.
+            readyWindow = lyricsWindow;
+            // Show only after the renderer has committed a transparent first frame.
             await loadSurface(lyricsWindow, { desktopLyrics: '1' });
             if (!lyricsWindow.isDestroyed()) {
                 rememberOpen(true);
-                if (!lyricsWindow.isVisible()) {
+                // Skip the fallback when the ready IPC already revealed the window or
+                // close() aborted the pending show.
+                if (!lyricsWindow.isVisible() && readyWindow === lyricsWindow) {
                     // Extremely slow or event-less renderers must still surface eventually.
                     showFallback = setTimeout(() => {
                         showFallback = undefined;
-                        showSurface(lyricsWindow);
+                        if (readyWindow === lyricsWindow) readyWindow = null;
+                        if (!lyricsWindow.isDestroyed() && !lyricsWindow.isVisible()) {
+                            log.warn(
+                                'Desktop lyrics renderer never reported ready, showing after fallback',
+                            );
+                            showSurface(lyricsWindow);
+                        }
                     }, 2000);
                 }
                 log.info('Desktop lyrics window opened');
@@ -784,6 +814,16 @@ export function initDesktopLyrics(
         resizeWindow();
         snapshotRevision += 1;
         sendSnapshot();
+    });
+    ipcMain.on('desktop-lyrics-ready', (event) => {
+        // Only the window currently being opened can release the first show, and only
+        // once: readyWindow is cleared below so later sends are ignored.
+        if (!readyWindow || event.sender !== readyWindow.webContents) return;
+        const target = readyWindow;
+        readyWindow = null;
+        clearTimeout(showFallback);
+        showFallback = undefined;
+        if (target === window && !target.isDestroyed()) showSurface(target);
     });
     ipcMain.handle('desktop-lyrics-offset', (event, input: unknown) => {
         if (event.sender !== window?.webContents || state.locked) {

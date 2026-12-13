@@ -14,6 +14,7 @@ export const desktopLyrics = {
         ipcRenderer.invoke('desktop-lyrics-settings'),
     getSnapshot: (): Promise<DesktopLyricsUpdate> => ipcRenderer.invoke('desktop-lyrics-snapshot'),
     getState: (): Promise<DesktopLyricsState> => ipcRenderer.invoke('desktop-lyrics-state'),
+    notifyReady: () => ipcRenderer.send('desktop-lyrics-ready'),
     onHover: (callback: (hovered: boolean) => void) => {
         const listener = (_event: Electron.IpcRendererEvent, hovered: boolean) => callback(hovered);
         ipcRenderer.on('desktop-lyrics-hover', listener);

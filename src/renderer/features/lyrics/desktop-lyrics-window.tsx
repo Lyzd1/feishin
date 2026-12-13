@@ -46,6 +46,14 @@ const DesktopLyricsWindow = () => {
         window.addEventListener('blur', dismissOffset);
         return () => window.removeEventListener('blur', dismissOffset);
     }, []);
+    const readyNotified = useRef(false);
+    useEffect(() => {
+        // Main reveals the window only after the first commit, so a not-yet-rendered
+        // surface is never shown. Send once per renderer instance.
+        if (readyNotified.current) return;
+        readyNotified.current = true;
+        api.notifyReady();
+    }, []);
     const [offsetInput, setOffsetInput] = useState<number | string>(0);
     const [savedSettings, setSettings] = useState(defaultDesktopLyricsSettings);
     const settings = getEffectiveDesktopLyricsSettings(savedSettings);
