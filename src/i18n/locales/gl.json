@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "Alternar letras no escritorio"
+    },
     "action": {
         "addOrRemoveFromSelection": "Engadir ou eliminar da selección",
         "clearQueue": "Limpar a cola",
@@ -94,6 +97,8 @@
         "increase": "Aumenta"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Alternar letras",
+        "unlockLyrics": "Desbloquear letras",
         "splitSlashLyrics": "Recoñecer letras bilingües con /",
         "splitSlashLyricsDescription": "Recoñecer letras bilingües con /: Só tradución / Só orixinal",
         "unlockShort": "Desbloquear",

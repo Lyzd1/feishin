@@ -192,6 +192,8 @@
         "secondLong": "Sekund"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Växla skrivbordstexter",
+        "unlockLyrics": "Lås upp skrivbordstexter",
         "splitSlashLyrics": "Känn igen tvåspråkig text med /",
         "splitSlashLyricsDescription": "Känn igen tvåspråkig text med /: Bara översättning / Bara original",
         "unlockShort": "Lås upp",
@@ -997,6 +999,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Växla skrivbordstexter",
         "useThemeAccentColor_description": "Använd huvudfärgen från det valda temat istället för den anpassade accentfärgen",
         "audioDevice_description": "Välj ljudenhet för uppspelning",
         "audioPlayer_description": "Välj ljudspelare för uppspelning",

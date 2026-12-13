@@ -442,6 +442,7 @@
         "year": "Urtea"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Txandakatu mahaigaineko letrak",
         "hotkey_playbackPause": "Pausatu",
         "hotkey_playbackPlay": "Erreproduzitu",
         "playbackStyle_optionNormal": "Normala",
@@ -1321,6 +1322,8 @@
         "showScaleX": "Erakutsi X eskala"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Txandakatu letrak",
+        "unlockLyrics": "Desblokeatu letrak",
         "splitSlashLyrics": "/ bidezko letra elebidunak ezagutu",
         "splitSlashLyricsDescription": "/ bidezko letra elebidunak ezagutu: Itzulpena bakarrik / Jatorrizkoa bakarrik",
         "unlockShort": "Desblokeatu",

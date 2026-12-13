@@ -394,6 +394,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Vaihda työpöytäsanoitukset",
         "clearCacheSuccess": "Välimuisti on tyhjennetty onnistuneesti",
         "artistConfiguration_description": "Valise näytettävät asiat ja niiden järjestys albumin artistin sivulla",
         "audioDevice": "Äänilaite",
@@ -1026,6 +1027,8 @@
         "customTags": "Mukautetut tagit"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Vaihda sanoitukset",
+        "unlockLyrics": "Avaa sanoitusten lukitus",
         "splitSlashLyrics": "Tunnista /-erotetut kaksikieliset sanat",
         "splitSlashLyricsDescription": "Tunnista /-erotetut kaksikieliset sanat: Vain käännös / Vain alkuperäinen",
         "unlockShort": "Avaa",

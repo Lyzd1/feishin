@@ -693,6 +693,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Skift skrivebordstekster",
         "autoDJ": "Auto-DJ",
         "autoDJ_itemCount": "Antal elementer",
         "autoDJ_itemCount_description": "Antallet af elementer der forsøges tilføjet til køen, når auto-DJ er aktiveret",
@@ -1298,6 +1299,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Skift skrivebordstekster",
+        "unlockLyrics": "Lås skrivebordstekster op",
         "splitSlashLyrics": "Genkend tosprogede tekster med /",
         "splitSlashLyricsDescription": "Genkend tosprogede tekster med /: Kun oversættelse / Kun original",
         "unlockShort": "Lås op",

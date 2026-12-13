@@ -57,6 +57,7 @@
         "queueSection_upNext": "Próximamente"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Alternar letras del escritorio",
         "crossfadeStyle_description": "Selecciona el estilo de crossfade a usar por el reproductor de audio",
         "remotePort_description": "Establece el puerto para el control remoto del servidor",
         "hotkey_skipBackward": "Retroceder",
@@ -1677,6 +1678,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Alternar letras",
+        "unlockLyrics": "Desbloquear letras",
         "splitSlashLyrics": "Reconocer letras bilingües con /",
         "splitSlashLyricsDescription": "Reconocer letras bilingües con /: Solo traducción / Solo original",
         "unlockShort": "Desbloquear",

@@ -658,6 +658,7 @@
         "trackRadio": "Låtradio"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Veksle skrivebordstekster",
         "accentColor": "Aksentfarge",
         "accentColor_description": "Setter aksentfarge i applikasjonen",
         "albumBackground": "Album bakgrunnsbilde",
@@ -840,6 +841,8 @@
         "sensitivity": "Følsomhet"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Veksle skrivebordstekster",
+        "unlockLyrics": "Lås opp skrivebordstekster",
         "splitSlashLyrics": "Gjenkjenn tospråklig tekst med /",
         "splitSlashLyricsDescription": "Gjenkjenn tospråklig tekst med /: Bare oversettelse / Bare original",
         "unlockShort": "Lås opp",

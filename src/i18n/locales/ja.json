@@ -57,6 +57,7 @@
         "queueSection_upNext": "次の曲"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "デスクトップ歌詞の表示切り替え",
         "crossfadeStyle_description": "オーディオ プレーヤーが使用するクロスフェードのスタイルを選択します",
         "remotePort_description": "リモートコントロール サーバーのポートを設定します",
         "hotkey_skipBackward": "前にスキップ",
@@ -1604,6 +1605,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "歌詞の表示切り替え",
+        "unlockLyrics": "歌詞のロック解除",
         "splitSlashLyrics": "/ 区切りの対訳を認識",
         "splitSlashLyricsDescription": "/ 区切りの対訳を認識: 翻訳のみ / 原文のみ",
         "unlockShort": "ロック解除",

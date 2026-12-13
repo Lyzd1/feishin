@@ -490,6 +490,7 @@
         "queueSection_upNext": "即將播放"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "切換桌面歌詞",
         "audioPlayer_description": "選擇用於播放的音訊播放器",
         "themeLight": "主題（淺色）",
         "themeLight_description": "應用程式將使用淺色主題",
@@ -1631,6 +1632,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "切換歌詞",
+        "unlockLyrics": "解鎖歌詞",
         "splitSlashLyrics": "識別 / 雙語歌詞",
         "splitSlashLyricsDescription": "識別 / 雙語歌詞: 僅顯示譯文 / 僅顯示原文",
         "unlockShort": "解鎖",

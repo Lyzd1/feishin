@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "Veksle skrivebordstekstar"
+    },
     "action": {
         "addToFavorites": "Legg til i $t(entity.favorite, {\"count\": 2})",
         "addToPlaylist": "Legg til i $t(entity.playlist, {\"count\": 1})",
@@ -232,6 +235,8 @@
         "noNetworkDescription": "Kunne ikkje kople til denne sørvaren"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Veksle skrivebordstekstar",
+        "unlockLyrics": "Lås opp skrivebordstekstar",
         "splitSlashLyrics": "Kjenn att tospråkleg tekst med /",
         "splitSlashLyricsDescription": "Kjenn att tospråkleg tekst med /: Berre omsetjing / Berre original",
         "unlockShort": "Lås opp",

@@ -746,6 +746,7 @@
         "sleepTimer_endOfAlbum": "Akhir album saat ini"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Alihkan lirik desktop",
         "accentColor": "Warna sorotan",
         "accentColor_description": "Menetapkan warna sorotan aplikasi",
         "albumBackground": "Gambar latar belakang album",
@@ -1627,6 +1628,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Alihkan lirik",
+        "unlockLyrics": "Buka kunci lirik",
         "splitSlashLyrics": "Kenali lirik dwibahasa dengan /",
         "splitSlashLyricsDescription": "Kenali lirik dwibahasa dengan /: Terjemahan saja / Asli saja",
         "unlockShort": "Buka kunci",

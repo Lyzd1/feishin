@@ -689,6 +689,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Bureaubladsongtekst wisselen",
         "hotkey_rate5": "Rating 5 sterren",
         "hotkey_rate4": "Rating 4 sterren",
         "discordLinkType_description": "Voegt externe links van {{lastfm}} of {{musicbrainz}} toe aan het nummer- en artiestveld in {{discord}} rich presence. {{musicbrainz}} is de meest accurate, maar vereist tags en geeft geen artiestenlinks, terwijl {{lastfm}} altijd een link moet aanbieden. maakt geen extra netwerkverzoeken",
@@ -1573,6 +1574,8 @@
         "systemAudioExclusiveModeNotSupported": "De visualiseerder is niet beschikbaar als audio-exclusieve modus is ingeschakeld. Schakel audio-exclusieve modus in de MPV-instellingen uit en probeer het opnieuw."
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Songtekst wisselen",
+        "unlockLyrics": "Songtekst ontgrendelen",
         "splitSlashLyrics": "Tweetalige songteksten met / herkennen",
         "splitSlashLyricsDescription": "Tweetalige songteksten met / herkennen: Alleen vertaling / Alleen origineel",
         "unlockShort": "Ontgrendelen",

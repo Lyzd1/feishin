@@ -514,14 +514,14 @@ const feature = exports.initDesktopLyrics(
 const restore = () =>
     handlers.get('desktop-lyrics-restore')(
         { sender: main.webContents },
-        { close: 'Close', unlock: 'Unlock' },
+        { toggle: 'Toggle', unlock: 'Unlock' },
     );
 assert.equal((await restore()).open, false);
 assert.equal(windows.length, 1); // First launch never creates an overlay automatically.
 assert.throws(() => handlers.get('desktop-lyrics-restore')({ sender: {} }, {}), /Invalid/);
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 const overlay = windows[1];
 assert.equal(overlay.options.webPreferences.backgroundThrottling, false);
@@ -574,7 +574,7 @@ console.log('Desktop lyrics non-activating raise, lock recovery and main-window 
 const open = () =>
     handlers.get('desktop-lyrics-open')(
         { sender: main.webContents },
-        { close: 'Close', unlock: 'Unlock' },
+        { toggle: 'Toggle', unlock: 'Unlock' },
     );
 main.visible = false;
 await open();
@@ -978,7 +978,7 @@ assert.equal(
 preferences.set('desktop_lyrics_locked', false);
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 handlers.get('desktop-lyrics-settings-update')({ sender: main.webContents }, translationSettings);
 wayland.close();
@@ -1194,7 +1194,7 @@ const appearance = {
 };
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 handlers.get('desktop-lyrics-settings-update')({ sender: main.webContents }, appearance);
 wayland.setLocked(true);
@@ -1202,7 +1202,7 @@ assert.equal(windows.at(-1).ignoresMouse, true);
 wayland.close();
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 assert.deepEqual(handlers.get('desktop-lyrics-settings')({ sender: main.webContents }), appearance);
 assert.equal(
@@ -1275,7 +1275,7 @@ const textAppearance = {
 };
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 handlers.get('desktop-lyrics-settings-update')({ sender: main.webContents }, textAppearance);
 assert.deepEqual(
@@ -1285,7 +1285,7 @@ assert.deepEqual(
 wayland.close();
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 assert.deepEqual(
     handlers.get('desktop-lyrics-settings')({ sender: main.webContents }),
@@ -1463,13 +1463,13 @@ for (const enabled of [false, true]) {
 
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 handlers.get('desktop-lyrics-settings-update')({ sender: main.webContents }, gradientSettings);
 wayland.close();
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 assert.deepEqual(
     handlers.get('desktop-lyrics-settings')({ sender: main.webContents }),
@@ -2079,7 +2079,7 @@ assert.equal(updateLyricsOffset({ ...offsetQuery, local: null }, 0, 123).selecte
 assert.equal(updateLyricsOffset(undefined, 0, 123), undefined);
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 wayland.setLocked(false);
 const offsetWindow = windows.at(-1);
@@ -3053,7 +3053,7 @@ const titleFeature = exports.initDesktopLyrics(
 for (const title of ['桌面歌词', 'Desktop lyrics', 'デスクトップ歌詞']) {
     await handlers.get('desktop-lyrics-open')(
         { sender: main.webContents },
-        { close: 'Close', title, unlock: 'Unlock' },
+        { title, toggle: 'Toggle', unlock: 'Unlock' },
     );
     const captured = windows.at(-1);
     assert.equal(captured.options.title, 'Feishin - Desktop lyrics');
@@ -3076,13 +3076,13 @@ for (const title of ['桌面歌词', 'Desktop lyrics', 'デスクトップ歌詞
     preferences.set('desktop_lyrics_open', true);
     await handlers.get('desktop-lyrics-restore')(
         { sender: main.webContents },
-        { close: 'Close', title, unlock: 'Unlock' },
+        { title, toggle: 'Toggle', unlock: 'Unlock' },
     );
     assert.equal(windows.at(-1).options.title, 'Feishin - Desktop lyrics');
     // Opening an already restored window must not change its title.
     await handlers.get('desktop-lyrics-open')(
         { sender: main.webContents },
-        { close: 'Close', title, unlock: 'Unlock' },
+        { title, toggle: 'Toggle', unlock: 'Unlock' },
     );
     assert.equal(windows.at(-1).options.title, 'Feishin - Desktop lyrics');
     titleFeature.close();
@@ -3559,7 +3559,7 @@ const processedFeature = exports.initDesktopLyrics(
 );
 await handlers.get('desktop-lyrics-open')(
     { sender: main.webContents },
-    { close: 'Close', unlock: 'Unlock' },
+    { toggle: 'Toggle', unlock: 'Unlock' },
 );
 const processedWindow = windows.at(-1);
 handlers.get('desktop-lyrics-publish')({ sender: main.webContents }, processedSnapshot);

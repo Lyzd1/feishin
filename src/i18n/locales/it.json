@@ -238,6 +238,7 @@
         "scrobbleForceSubmit": "Forza scrobble"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Attiva/disattiva testi sul desktop",
         "crossfadeStyle_description": "Seleziona lo stile di dissolvenza da usare per il player audio",
         "remotePort_description": "Imposta la porta del server di controllo remoto",
         "hotkey_skipBackward": "Salta indietro",
@@ -1538,6 +1539,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Attiva/disattiva testi",
+        "unlockLyrics": "Sblocca testi",
         "splitSlashLyrics": "Riconosci testi bilingui con /",
         "splitSlashLyricsDescription": "Riconosci testi bilingui con /: Solo traduzione / Solo originale",
         "unlockShort": "Sblocca",

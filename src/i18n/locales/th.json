@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "สลับเนื้อเพลงบนเดสก์ท็อป"
+    },
     "action": {
         "selectRangeOfItems": "เลือกช่วงของรายการ",
         "addToFavorites": "เพิ่มลงใน $t(entity.favorite, {\"count\": 2})",
@@ -186,6 +189,8 @@
         "dayShort": "ว."
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "สลับเนื้อเพลง",
+        "unlockLyrics": "ปลดล็อกเนื้อเพลง",
         "splitSlashLyrics": "ตรวจจับเนื้อเพลงสองภาษาด้วย /",
         "splitSlashLyricsDescription": "ตรวจจับเนื้อเพลงสองภาษาด้วย /: คำแปลเท่านั้น / ต้นฉบับเท่านั้น",
         "unlockShort": "ปลดล็อก",

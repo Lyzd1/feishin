@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "Превключване на текста на работния плот"
+    },
     "action": {
         "addToFavorites": "Добави към $t(entity.favorite, {\"count\": 2})",
         "addToPlaylist": "Добави към $t(entity.playlist, {\"count\": 1})",
@@ -8,6 +11,8 @@
         "goToCurrent": "Отиди към текущия елемент"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Превключване на текста",
+        "unlockLyrics": "Отключване на текста",
         "splitSlashLyrics": "Разпознаване на двуезични текстове с /",
         "splitSlashLyricsDescription": "Разпознаване на двуезични текстове с /: Само превод / Само оригинал",
         "unlockShort": "Отключи",

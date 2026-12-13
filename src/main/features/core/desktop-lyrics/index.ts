@@ -37,8 +37,8 @@ const snapshotSchema = z.object({
 });
 const timeSchema = z.object({ timestamp: z.number().finite(), trackKey: z.string().nullable() });
 const labelsSchema = z.object({
-    close: z.string(),
     title: z.string().optional(),
+    toggle: z.string(),
     unlock: z.string(),
 });
 
@@ -66,8 +66,8 @@ export function initDesktopLyrics(
     let snapshotRevision = 0;
     let snapshot: DesktopLyricsSnapshot | null = null;
     let labels: DesktopLyricsLabels = {
-        close: 'Close desktop lyrics',
-        unlock: 'Unlock desktop lyrics',
+        toggle: 'Toggle Lyrics',
+        unlock: 'Unlock Lyrics',
     };
     let state: DesktopLyricsState = {
         locked: false,
@@ -722,6 +722,18 @@ export function initDesktopLyrics(
         }
         return state;
     };
+    const toggle = async () => {
+        if (state.open) {
+            close();
+            return state;
+        }
+        try {
+            return await open(labels);
+        } catch (error) {
+            log.error('Failed to toggle desktop lyrics', error);
+            return state;
+        }
+    };
     ipcMain.handle('desktop-lyrics-open', (event, input: unknown) => {
         if (event.sender !== getMainWindow()?.webContents) {
             throw new Error('Invalid desktop lyrics sender');
@@ -732,7 +744,9 @@ export function initDesktopLyrics(
         if (event.sender !== getMainWindow()?.webContents) {
             throw new Error('Invalid desktop lyrics sender');
         }
-        return store.get('desktop_lyrics_open') === true ? open(input) : state;
+        // Keep the latest localized tray labels even when restoring a closed overlay.
+        labels = labelsSchema.parse(input);
+        return store.get('desktop_lyrics_open') === true ? open(labels) : state;
     });
     ipcMain.handle('desktop-lyrics-close', (event) => {
         if (!trusted(event.sender)) {
@@ -740,6 +754,12 @@ export function initDesktopLyrics(
         }
         close();
         return state;
+    });
+    ipcMain.handle('desktop-lyrics-toggle', (event) => {
+        if (event.sender !== getMainWindow()?.webContents) {
+            throw new Error('Invalid desktop lyrics sender');
+        }
+        return toggle();
     });
     ipcMain.handle('desktop-lyrics-lock', (event, locked: unknown) => {
         if (!trusted(event.sender) || typeof locked !== 'boolean') {
@@ -813,5 +833,6 @@ export function initDesktopLyrics(
         getLabels: () => labels,
         getState: () => state,
         setLocked,
+        toggle,
     };
 }

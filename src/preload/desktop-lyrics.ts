@@ -73,6 +73,7 @@ export const desktopLyrics = {
         ipcRenderer.invoke('desktop-lyrics-offset', { offsetMs, trackKey }),
     setSettings: (settings: DesktopLyricsSettings): Promise<DesktopLyricsSettings> =>
         ipcRenderer.invoke('desktop-lyrics-settings-update', settings),
+    toggle: (): Promise<DesktopLyricsState> => ipcRenderer.invoke('desktop-lyrics-toggle'),
     toggleLayout: (): Promise<DesktopLyricsSettings> =>
         ipcRenderer.invoke('desktop-lyrics-layout-toggle'),
 };

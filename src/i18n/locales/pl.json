@@ -794,6 +794,7 @@
         "queueSection_upNext": "Następne"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Przełącz teksty na pulpicie",
         "crossfadeStyle_description": "Wybierz styl przejścia, który ma być używany do odtwarzania dźwięku",
         "hotkey_skipBackward": "Przeskocz do tyłu",
         "audioDevice_description": "Wybierz urządzenie dźwiękowe używane do odtwarzania",
@@ -1677,6 +1678,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Przełącz teksty",
+        "unlockLyrics": "Odblokuj teksty",
         "splitSlashLyrics": "Rozpoznawaj dwujęzyczne teksty z /",
         "splitSlashLyricsDescription": "Rozpoznawaj dwujęzyczne teksty z /: Tylko tłumaczenie / Tylko oryginał",
         "unlockShort": "Odblokuj",

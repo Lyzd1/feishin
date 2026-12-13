@@ -571,6 +571,7 @@
         "sleepTimer_off": "Desligado"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Alternar letras no ambiente de trabalho",
         "accentColor": "Cor de realce",
         "accentColor_description": "Define a cor de realce para a aplicação",
         "albumBackground": "Imagem de fundo do álbum",
@@ -874,6 +875,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Alternar letras",
+        "unlockLyrics": "Desbloquear letras",
         "splitSlashLyrics": "Reconhecer letras bilingues com /",
         "splitSlashLyricsDescription": "Reconhecer letras bilingues com /: Só tradução / Só original",
         "unlockShort": "Desbloquear",

@@ -57,6 +57,7 @@
         "queueSection_upNext": "Další na řadě"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Přepnout texty na ploše",
         "crossfadeStyle_description": "Vyberte způsob prolnutí u přehrávače zvuku",
         "remotePort_description": "Nastavení portu pro server vzdáleného ovládání",
         "hotkey_skipBackward": "Přeskočení zpět",
@@ -1677,6 +1678,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Přepnout texty",
+        "unlockLyrics": "Odemknout texty",
         "splitSlashLyrics": "Rozpoznat dvojjazyčné texty s /",
         "splitSlashLyricsDescription": "Rozpoznat dvojjazyčné texty s /: Pouze překlad / Pouze originál",
         "unlockShort": "Odemknout",

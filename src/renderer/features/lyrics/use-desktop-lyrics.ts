@@ -134,9 +134,9 @@ export const useDesktopLyrics = () => {
         const unsubscribe = api.onState(updateDesktopLyricsState);
         void api
             .restore({
-                close: i18n.t('desktopLyrics.close'),
                 title: i18n.t('desktopLyrics.title'),
-                unlock: i18n.t('desktopLyrics.unlock'),
+                toggle: i18n.t('desktopLyrics.toggleDesktopLyrics'),
+                unlock: i18n.t('desktopLyrics.unlockLyrics'),
             })
             .then((restoredState) => {
                 updateDesktopLyricsState(restoredState);

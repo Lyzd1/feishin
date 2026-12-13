@@ -82,9 +82,9 @@ export const DesktopLyricsControls = ({
             open
                 ? api.close()
                 : api.open({
-                      close: t('desktopLyrics.close'),
                       title: t('desktopLyrics.title'),
-                      unlock: t('desktopLyrics.unlock'),
+                      toggle: t('desktopLyrics.toggleDesktopLyrics'),
+                      unlock: t('desktopLyrics.unlockLyrics'),
                   }),
         );
     if (recovery) {

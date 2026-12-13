@@ -252,6 +252,7 @@
         "scrobbleForceSubmit": "强制记录播放记录"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "切换桌面歌词",
         "crossfadeStyle_description": "选择用于音频播放器的淡入淡出风格",
         "hotkey_favoriteCurrentSong": "收藏$t(common.currentSong)",
         "audioExclusiveMode_description": "启用独占输出模式。在此模式下，系统通常被锁定为只有 MPV 能够输出音频",
@@ -1486,6 +1487,8 @@
         "customTags": "自定义标签"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "切换歌词",
+        "unlockLyrics": "解锁歌词",
         "splitSlashLyrics": "识别 / 双语歌词",
         "splitSlashLyricsDescription": "识别 / 双语歌词: 仅显示译文 / 仅显示原文",
         "unlockShort": "解锁",

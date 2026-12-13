@@ -31,6 +31,7 @@
         "skip_forward": "Preskoči unapred"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Укључи/искључи текст на радној површини",
         "crossfadeStyle_description": "Izaberite stil prelaska za audio plejer",
         "remotePort_description": "Postavlja port za daljinsku kontrolu servera",
         "hotkey_skipBackward": "Preskoči unazad",
@@ -626,6 +627,8 @@
         "trackWithCount_other": "{{count}} pesama"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Укључи/искључи текст",
+        "unlockLyrics": "Откључај текст",
         "splitSlashLyrics": "Препознај двојезичне стихове са /",
         "splitSlashLyricsDescription": "Препознај двојезичне стихове са /: Само превод / Само оригинал",
         "unlockShort": "Откључај",

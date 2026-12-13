@@ -664,6 +664,7 @@
         "sleepTimer_cancel": "타이머 취소"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "데스크톱 가사 전환",
         "accentColor_description": "앱의 강조색상 설정",
         "accentColor": "강조색상",
         "albumBackground_description": "앨범아트가 있는 경우 앨범화면에 배경이미지 추가",
@@ -742,6 +743,8 @@
         "customTags": "사용자 정의 태그"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "가사 전환",
+        "unlockLyrics": "가사 잠금 해제",
         "splitSlashLyrics": "/ 이중 언어 가사 인식",
         "splitSlashLyricsDescription": "/ 이중 언어 가사 인식: 번역만 / 원문만",
         "unlockShort": "잠금 해제",

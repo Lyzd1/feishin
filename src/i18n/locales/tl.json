@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "I-toggle ang liriko sa desktop"
+    },
     "action": {
         "addToFavorites": "Idagdag sa $t(entity.favorite, {\"count\": 2})",
         "addToPlaylist": "Idagdag sa $t(entity.playlist, {\"count\": 1})",
@@ -12,6 +15,8 @@
         "downloadStarted": "Nagsimulang mag-dowload ng {{count}} (mga) aytem"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "I-toggle ang liriko",
+        "unlockLyrics": "I-unlock ang liriko",
         "splitSlashLyrics": "Kilalanin ang bilingguwal na liriko na may /",
         "splitSlashLyricsDescription": "Kilalanin ang bilingguwal na liriko na may /: Salin lang / Orihinal lang",
         "unlockShort": "I-unlock",

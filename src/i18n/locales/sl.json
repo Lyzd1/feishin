@@ -512,6 +512,7 @@
         "viewQueue": "Poglej čakalno vrsto"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Preklopi besedila na namizju",
         "accentColor": "Barva poudarka",
         "accentColor_description": "Nastavi barva poudarka aplikacije",
         "albumBackground": "Slika ozadja albuma",
@@ -637,6 +638,8 @@
         "minimizeToTray_description": "Minimizirajte aplikacijo v sistemsko vrstico"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Preklopi besedila",
+        "unlockLyrics": "Odkleni besedila",
         "splitSlashLyrics": "Prepoznaj dvojezična besedila z /",
         "splitSlashLyricsDescription": "Prepoznaj dvojezična besedila z /: Samo prevod / Samo izvirnik",
         "unlockShort": "Odkleni",

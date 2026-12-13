@@ -595,6 +595,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Basculer les paroles sur le bureau",
         "audioDevice_description": "Sélectionnez le périphérique audio à utiliser pour la lecture",
         "audioExclusiveMode_description": "Activer le mode de sortie exclusif. Dans ce mode, le système est généralement verrouillé et seul mpv pourra émettre de l'audio. La capture audio du système de visualisation ne fonctionnera pas lorsque cette option est activée",
         "audioPlayer_description": "Sélectionnez le lecteur audio à utiliser pour la lecture",
@@ -1678,6 +1679,8 @@
         "shiftDisconnectHint": "Maintenez Maj enfoncée et appuyez sur Déconnecter pour continuer la lecture sur l'enceinte"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Basculer les paroles",
+        "unlockLyrics": "Déverrouiller les paroles",
         "splitSlashLyrics": "Reconnaître les paroles bilingues avec /",
         "splitSlashLyricsDescription": "Reconnaître les paroles bilingues avec /: Traduction seule / Original seul",
         "unlockShort": "Déverrouiller",

@@ -821,6 +821,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Lülita töölaua laulusõnu",
         "autoDJ": "Automaatne DJ",
         "autoDJ_itemCount": "Üksuste arv",
         "autoDJ_itemCount_description": "Järjekorda lisatavate üksuste arv",
@@ -1651,6 +1652,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Lülita laulusõnu",
+        "unlockLyrics": "Ava laulusõnade lukustus",
         "splitSlashLyrics": "Tuvasta / abil kakskeelsed sõnad",
         "splitSlashLyricsDescription": "Tuvasta / abil kakskeelsed sõnad: Ainult tõlge / Ainult originaal",
         "unlockShort": "Ava",

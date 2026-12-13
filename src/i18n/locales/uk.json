@@ -857,6 +857,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Перемкнути текст на стільниці",
         "autoDJ": "Авто-DJ",
         "autoDJ_itemCount": "Кількість елементів",
         "autoDJ_itemCount_description": "Кількість елементів, які програма намагатиметься додати до черги",
@@ -1677,6 +1678,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Перемкнути текст",
+        "unlockLyrics": "Розблокувати текст",
         "splitSlashLyrics": "Розпізнавати двомовні рядки з /",
         "splitSlashLyricsDescription": "Розпізнавати двомовні рядки з /: Лише переклад / Лише оригінал",
         "unlockShort": "Розблокувати",

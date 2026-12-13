@@ -705,6 +705,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Pārslēgt darbvirsmas dziesmu tekstus",
         "autoDJ": "Automātiskais DJ",
         "autoDJ_itemCount": "Vienumu skaits",
         "autoDJ_itemCount_description": "Vienumu skaits, ko mēģināja pievienot rindai",
@@ -1430,6 +1431,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Pārslēgt dziesmu tekstus",
+        "unlockLyrics": "Atbloķēt dziesmu tekstus",
         "splitSlashLyrics": "Atpazīt divvalodu tekstu ar /",
         "splitSlashLyricsDescription": "Atpazīt divvalodu tekstu ar /: Tikai tulkojums / Tikai oriģināls",
         "unlockShort": "Atbloķēt",

@@ -884,6 +884,7 @@
         "scrobbleForceSubmit": "Scrobblen erzwingen"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Desktop-Liedtexte umschalten",
         "audioDevice_description": "Das für die Wiedergabe zu verwendende Audiogerät auswählen",
         "audioExclusiveMode": "Audio-exklusivmodus",
         "audioDevice": "Audiogerät",
@@ -1520,6 +1521,8 @@
         "frequencyScale": "Frequenzskala"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Liedtexte umschalten",
+        "unlockLyrics": "Liedtexte entsperren",
         "splitSlashLyrics": "/ Zweisprachige Liedtexte erkennen",
         "splitSlashLyricsDescription": "/ Zweisprachige Liedtexte erkennen: Nur Übersetzung / Nur Original",
         "unlockShort": "Entsperren",

@@ -645,6 +645,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Asztali dalszöveg be-/kikapcsolása",
         "accentColor_description": "Beállítja az alkalmazás kiemelő színét",
         "accentColor": "Kiemelő szín",
         "albumBackground_description": "Háttérképet ad hozzá az albumborítót tartalmazó albumoldalakhoz",
@@ -1108,6 +1109,8 @@
         "showFPS": "Mutat FPS"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Dalszöveg be-/kikapcsolása",
+        "unlockLyrics": "Dalszöveg feloldása",
         "splitSlashLyrics": "/ jellel elválasztott kétnyelvű szöveg",
         "splitSlashLyricsDescription": "/ jellel elválasztott kétnyelvű szöveg: Csak fordítás / Csak eredeti",
         "unlockShort": "Feloldás",

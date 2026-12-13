@@ -504,6 +504,7 @@
         "viewQueue": "Zobraziť frontu"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Prepnúť texty na ploche",
         "accentColor": "Odtieň farby",
         "accentColor_description": "Nastaviť odtieň farby aplikácie",
         "albumBackground": "Obrázok pozadia albumu",
@@ -812,6 +813,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Prepnúť texty",
+        "unlockLyrics": "Odomknúť texty",
         "splitSlashLyrics": "Rozpoznať dvojjazyčné texty s /",
         "splitSlashLyricsDescription": "Rozpoznať dvojjazyčné texty s /: Len preklad / Len originál",
         "unlockShort": "Odomknúť",

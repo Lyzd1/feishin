@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "Comută versurile de pe desktop"
+    },
     "common": {
         "confirm": "Confirmă",
         "create": "Creează",
@@ -17,6 +20,8 @@
         "biography": "Biografie"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Comută versurile",
+        "unlockLyrics": "Deblochează versurile",
         "splitSlashLyrics": "Recunoaște versurile bilingve cu /",
         "splitSlashLyricsDescription": "Recunoaște versurile bilingve cu /: Doar traducere / Doar original",
         "unlockShort": "Deblochează",

@@ -598,6 +598,7 @@
         "sleepTimer_cancel": "Zamanlayıcıyı iptal et"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Masaüstü şarkı sözlerini değiştir",
         "accentColor": "Vurgu rengi",
         "accentColor_description": "Uygulama için vurgu rengini ayarlar",
         "albumBackground": "Albüm arka plan resmi",
@@ -995,6 +996,8 @@
         "customTags": "Özel etiketler"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Şarkı sözlerini değiştir",
+        "unlockLyrics": "Şarkı sözlerinin kilidini aç",
         "splitSlashLyrics": "/ ile iki dilli sözleri tanı",
         "splitSlashLyricsDescription": "/ ile iki dilli sözleri tanı: Yalnızca çeviri / Yalnızca orijinal",
         "unlockShort": "Kilidi aç",

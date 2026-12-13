@@ -56,6 +56,7 @@
         "moveToNext": "جابجا کردن به بعدی"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "تغییر متن آهنگ روی میزکار",
         "hotkey_skipBackward": "برو عقب",
         "audioDevice_description": "دستگاه صوتی را برای پخش انتخاب کنید (فقط پخش‌کنندهٔ تحت وب)",
         "hotkey_playbackPause": "pause",
@@ -617,6 +618,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "تغییر متن آهنگ",
+        "unlockLyrics": "باز کردن قفل متن آهنگ",
         "splitSlashLyrics": "تشخیص متن دوزبانه با /",
         "splitSlashLyricsDescription": "تشخیص متن دوزبانه با /: فقط ترجمه / فقط اصل",
         "unlockShort": "باز کردن قفل",

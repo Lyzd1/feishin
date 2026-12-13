@@ -1,4 +1,7 @@
 {
+    "setting": {
+        "hotkey_toggleDesktopLyrics": "تبديل كلمات الأغنية على سطح المكتب"
+    },
     "action": {
         "addToFavorites": "إضافة الى $t(entity.favorite, {\"count\": 2})",
         "addToPlaylist": "إضافة الى $t(entity.playlist, {\"count\": 1})",
@@ -491,6 +494,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "تبديل كلمات الأغنية",
+        "unlockLyrics": "إلغاء قفل كلمات الأغنية",
         "splitSlashLyrics": "التعرف على كلمات ثنائية اللغة بفاصل /",
         "splitSlashLyricsDescription": "التعرف على كلمات ثنائية اللغة بفاصل /: الترجمة فقط / الأصل فقط",
         "unlockShort": "إلغاء القفل",

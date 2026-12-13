@@ -651,6 +651,7 @@
         "createPlaylistFromQueue": "Crea una $t(entity.playlist, {\"count\": 1}) des de la cua"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Commuta les lletres de l’escriptori",
         "language_description": "Estableix l'idioma de l'aplicació ($t(common.restartRequired))",
         "playButtonBehavior_optionAddLast": "$t(player.addLast)",
         "playButtonBehavior_optionAddNext": "$t(player.addNext)",
@@ -1677,6 +1678,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Commuta les lletres",
+        "unlockLyrics": "Desbloca les lletres",
         "splitSlashLyrics": "Reconèixer lletres bilingües amb /",
         "splitSlashLyricsDescription": "Reconèixer lletres bilingües amb /: Només traducció / Només original",
         "unlockShort": "Desbloqueja",

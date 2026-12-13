@@ -268,6 +268,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Alternar letras na área de trabalho",
         "discordIdleStatus_description": "Quando ativado, atualiza o status enquanto o player está ocioso",
         "discordUpdateInterval_description": "O tempo em segundos entre cada atualização (mínimo 15 segundos)",
         "playButtonBehavior_description": "Define o comportamento padrão do botão play ao adicionar músicas à fila",
@@ -978,6 +979,8 @@
         "startsWith": "Começa com"
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Alternar letras",
+        "unlockLyrics": "Desbloquear letras",
         "splitSlashLyrics": "Reconhecer letras bilíngues com /",
         "splitSlashLyricsDescription": "Reconhecer letras bilíngues com /: Somente tradução / Somente original",
         "unlockShort": "Desbloquear",

@@ -608,9 +608,10 @@ function updateTrayMenu() {
             label: desktopLyrics.getLabels().unlock,
         },
         {
-            click: () => desktopLyrics.close(),
-            enabled: desktopLyrics.getState().open,
-            label: desktopLyrics.getLabels().close,
+            checked: desktopLyrics.getState().open,
+            click: () => void desktopLyrics.toggle(),
+            label: desktopLyrics.getLabels().toggle,
+            type: 'checkbox',
         },
         {
             click: () => {
@@ -980,6 +981,7 @@ enum BindingActions {
     SKIP_BACKWARD = 'skipBackward',
     SKIP_FORWARD = 'skipForward',
     STOP = 'stop',
+    TOGGLE_DESKTOP_LYRICS = 'toggleDesktopLyrics',
     TOGGLE_FULLSCREEN_PLAYER = 'toggleFullscreenPlayer',
     TOGGLE_QUEUE = 'toggleQueue',
     TOGGLE_REPEAT = 'toggleRepeat',
@@ -1019,6 +1021,7 @@ const HOTKEY_ACTIONS: Record<BindingActions, () => void> = {
     [BindingActions.SKIP_FORWARD]: () =>
         getMainWindow()?.webContents.send('renderer-player-skip-forward'),
     [BindingActions.STOP]: () => getMainWindow()?.webContents.send('renderer-player-stop'),
+    [BindingActions.TOGGLE_DESKTOP_LYRICS]: () => void desktopLyrics.toggle(),
     [BindingActions.TOGGLE_FULLSCREEN_PLAYER]: () => {},
     [BindingActions.TOGGLE_QUEUE]: () => {},
     [BindingActions.TOGGLE_REPEAT]: () =>

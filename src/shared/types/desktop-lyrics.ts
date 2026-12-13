@@ -6,8 +6,8 @@ export type DesktopLyricsFont = {
 };
 
 export type DesktopLyricsLabels = {
-    close: string;
     title?: string;
+    toggle: string;
     unlock: string;
 };
 

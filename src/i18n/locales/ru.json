@@ -910,6 +910,7 @@
         }
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "Переключить текст на рабочем столе",
         "accentColor": "Акцентный цвет",
         "accentColor_description": "Задает основной цвет для приложения",
         "albumBackground": "Фоновое изображение альбома",
@@ -1669,6 +1670,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "Переключить текст",
+        "unlockLyrics": "Разблокировать текст",
         "splitSlashLyrics": "Распознавать двуязычные строки с /",
         "splitSlashLyricsDescription": "Распознавать двуязычные строки с /: Только перевод / Только оригинал",
         "unlockShort": "Разблокировать",

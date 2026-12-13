@@ -655,6 +655,7 @@
         "sleepTimer_cancel": "நேரங்குறிகருவி ரத்து"
     },
     "setting": {
+        "hotkey_toggleDesktopLyrics": "திரைப்பலகைப் பாடல்வரிகளை மாற்று",
         "accentColor": "உச்சரிப்பு நிறம்",
         "accentColor_description": "பயன்பாட்டிற்கான உச்சரிப்பு வண்ணத்தை அமைக்கிறது",
         "albumBackground": "ஆல்பம் பின்னணி படம்",
@@ -1322,6 +1323,8 @@
         }
     },
     "desktopLyrics": {
+        "toggleDesktopLyrics": "பாடல்வரிகளை மாற்று",
+        "unlockLyrics": "பாடல்வரிகளின் பூட்டைத் திற",
         "splitSlashLyrics": "/ இருமொழி வரிகளை அறிதல்",
         "splitSlashLyricsDescription": "/ இருமொழி வரிகளை அறிதல்: மொழிபெயர்ப்பு மட்டும் / மூலம் மட்டும்",
         "unlockShort": "பூட்டைத் திற",
