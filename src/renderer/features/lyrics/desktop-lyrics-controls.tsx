@@ -73,6 +73,7 @@ export const DesktopLyricsControls = ({
             return () => clearTimeout(timer);
         }
         previousLocked.current = true;
+        return;
     }, [locked, recovery, restored]);
     if (!isElectron() || (recovery && !locked)) {
         return null;
