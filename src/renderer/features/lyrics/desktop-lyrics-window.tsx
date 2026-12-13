@@ -50,16 +50,32 @@ const DesktopLyricsWindow = () => {
     const [savedSettings, setSettings] = useState(defaultDesktopLyricsSettings);
     const settings = getEffectiveDesktopLyricsSettings(savedSettings);
     const playing = update.snapshot?.playing === true;
-    const [hidden, setHidden] = useState(false);
+    // Start transparent until playback is confirmed, so the first painted frame cannot
+    // flash a stale or empty surface at startup.
+    const [hidden, setHidden] = useState(settings.showOnlyWhenPlaying && !playing);
+    const playedRef = useRef(false);
     useEffect(() => {
+        // A hidden native window stays mounted; keep it transparent until it is shown
+        // again and a fresh snapshot arrives.
+        if (!state.open) {
+            playedRef.current = false;
+            setHidden(true);
+            return;
+        }
         if (!settings.showOnlyWhenPlaying || playing) {
+            if (playing) playedRef.current = true;
             setHidden(false);
             return;
         }
-        // Debounce the hide so transient snapshot gaps between tracks do not blink.
+        // Only debounce the played -> paused transition; the first evaluation hides
+        // immediately so a not-yet-playing window never paints content.
+        if (!playedRef.current) {
+            setHidden(true);
+            return;
+        }
         const timer = setTimeout(() => setHidden(true), 300);
         return () => clearTimeout(timer);
-    }, [playing, settings.showOnlyWhenPlaying]);
+    }, [playing, settings.showOnlyWhenPlaying, state.open]);
     useEffect(() => {
         setOffsetInput(update.snapshot?.offsetMs ?? 0);
     }, [update.snapshot?.offsetMs, update.snapshot?.trackKey]);
