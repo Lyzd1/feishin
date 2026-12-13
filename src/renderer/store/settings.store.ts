@@ -168,6 +168,7 @@ const BindingActionsSchema = z.enum([
     'skipBackward',
     'skipForward',
     'stop',
+    'toggleDesktopLyrics',
     'toggleFullscreenPlayer',
     'toggleQueue',
     'toggleRepeat',
@@ -948,6 +949,7 @@ export enum BindingActions {
     SKIP_BACKWARD = 'skipBackward',
     SKIP_FORWARD = 'skipForward',
     STOP = 'stop',
+    TOGGLE_DESKTOP_LYRICS = 'toggleDesktopLyrics',
     TOGGLE_FULLSCREEN_PLAYER = 'toggleFullscreenPlayer',
     TOGGLE_QUEUE = 'toggleQueue',
     TOGGLE_REPEAT = 'toggleRepeat',
@@ -1475,6 +1477,7 @@ const initialState: SettingsState = {
             skipBackward: { allowGlobal: true, hotkey: '', isGlobal: false },
             skipForward: { allowGlobal: true, hotkey: '', isGlobal: false },
             stop: { allowGlobal: true, hotkey: '', isGlobal: false },
+            toggleDesktopLyrics: { allowGlobal: true, hotkey: '', isGlobal: false },
             toggleFullscreenPlayer: { allowGlobal: false, hotkey: '', isGlobal: false },
             toggleQueue: { allowGlobal: false, hotkey: '', isGlobal: false },
             toggleRepeat: { allowGlobal: true, hotkey: '', isGlobal: false },
@@ -2933,10 +2936,18 @@ export const useSettingsStore = createWithEqualityFn<SettingsSlice>()(
                     });
                 }
 
+                if (version < 35) {
+                    state.hotkeys.bindings.toggleDesktopLyrics ??= {
+                        allowGlobal: true,
+                        hotkey: '',
+                        isGlobal: false,
+                    };
+                }
+
                 return persistedState;
             },
             name: 'store_settings',
-            version: 34,
+            version: 35,
         },
     ),
 );

@@ -12,6 +12,7 @@ import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'reac
 import i18n from '/@/i18n/i18n';
 import { DesktopLyricsControls } from '/@/renderer/features/lyrics/desktop-lyrics-controls';
 import { useDesktopLyrics } from '/@/renderer/features/lyrics/use-desktop-lyrics';
+import { useToggleDesktopLyricsHotkey } from '/@/renderer/features/lyrics/use-toggle-desktop-lyrics-hotkey';
 import { WebAudioContext } from '/@/renderer/features/player/context/webaudio-context';
 import { useCheckForUpdates } from '/@/renderer/hooks/use-check-for-updates';
 import { useFullscreenAutoOpen } from '/@/renderer/hooks/use-fullscreen-auto-open';
@@ -134,6 +135,7 @@ const DesktopLyricsEffect = () => (isElectron() ? <DesktopLyricsBridge /> : null
 
 const DesktopLyricsBridge = () => {
     useDesktopLyrics();
+    useToggleDesktopLyricsHotkey();
     return null;
 };
 

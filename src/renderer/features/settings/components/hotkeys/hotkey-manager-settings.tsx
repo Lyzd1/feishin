@@ -91,6 +91,7 @@ const BINDINGS_MAP: Record<BindingActions, string> = {
     }),
     skipForward: i18n.t('setting.hotkey', { context: 'skipForward' }),
     stop: i18n.t('setting.hotkey', { context: 'playbackStop' }),
+    toggleDesktopLyrics: i18n.t('setting.hotkey', { context: 'toggleDesktopLyrics' }),
     toggleFullscreenPlayer: i18n.t('setting.hotkey', {
         context: 'toggleFullScreenPlayer',
     }),
