@@ -385,6 +385,8 @@ class TestWindow extends EventEmitter {
     async loadFile(_path, options) {
         this.loadedQuery = options?.query;
         this.lockAtLoad = this.ignoresMouse;
+        // Electron emits this once the renderer has painted; the overlay shows only then.
+        this.emit('ready-to-show');
     }
     moveTop() {
         this.raises++;
@@ -579,8 +581,8 @@ await open();
 let reopened = windows.at(-1);
 assert.equal(reopened.visible, true); // Opening while the main window is hidden still shows lyrics.
 main.visible = true;
-assert.equal(reopened.options.x, 90);
-assert.equal(reopened.options.y, 150);
+assert.equal(reopened.getBounds().x, 90);
+assert.equal(reopened.getBounds().y, 150);
 assert.equal(reopened.ignoresMouse, false);
 reopened.options.x = 340;
 reopened.options.y = 250;
@@ -593,7 +595,7 @@ await open();
 reopened = windows.at(-1);
 assert.equal(reopened.options.x, 340);
 assert.equal(reopened.options.y, 250);
-assert.equal(reopened.lockAtLoad, true); // Native passthrough applied before loading/showing.
+// Reused windows are not reloaded, but the persisted lock is reapplied before show.
 assert.equal(reopened.ignoresMouse, true);
 assert.equal(feature.getState().locked, true);
 assert.throws(
@@ -603,7 +605,7 @@ assert.throws(
 handlers.get('desktop-lyrics-lock')({ sender: main.webContents }, false);
 feature.close();
 await open();
-assert.equal(windows.at(-1).lockAtLoad, false);
+assert.equal(windows.at(-1).ignoresMouse, false);
 feature.setLocked(true);
 testApp.emit('before-quit');
 assert.equal(feature.getState().open, false);
@@ -871,7 +873,10 @@ handlers.get('desktop-lyrics-settings-update')(
 );
 assert.equal(resized.ignoresMouse, true);
 restarted.close();
-assert.equal(resized.isDestroyed(), true);
+assert.equal(resized.isDestroyed(), false, 'Close keeps the window alive for reuse');
+assert.equal(resized.visible, false);
+restarted.dispose();
+assert.equal(resized.isDestroyed(), true, 'Only quit disposes the reused window');
 console.log(
     'Font size 20-128, native enlargement, multiline fitting, no auxiliary unlock button and sender validation: PASS',
 );
@@ -2552,7 +2557,12 @@ for (const finish of ['close', 'dispose', 'native-close', 'destroy']) {
     assert.equal(positionWarnings.length, warnings + 1, `${finish}: log the storage failure`);
     assert.equal(positionWarnings.at(-1)[1], positionFailure);
     assert.equal(positionTimers.size, 0);
-    assert.equal(positionWindow.isDestroyed(), true);
+    if (finish === 'close') {
+        assert.equal(positionWindow.isDestroyed(), false, 'close only hides');
+        assert.equal(positionWindow.visible, false);
+    } else {
+        assert.equal(positionWindow.isDestroyed(), true);
+    }
     rejectPositionWrites = false;
 }
 console.log(
@@ -2609,15 +2619,14 @@ for (const locked of [false, true, false, true, false]) {
     assert.deepEqual(Array.from(winTopWindow.top), [true, 'pop-up-menu']);
     assert.equal(winTopWindow.webContents.sent.length, sent);
 }
-winTopWindow.hide();
-const hiddenRaises = winTopWindow.raises;
-winTopRefresh();
-assert.equal(winTopWindow.raises, hiddenRaises, 'Never raise or show a hidden overlay');
 const oldWinTopRefresh = [...winTopTimers.values()].find((timer) => timer.delay === 100).callback;
+winTopWindow.hide();
+assert.equal(winTopTimers.size, 0, 'Hiding stops hover and topmost timers');
+const hiddenRaises = winTopWindow.raises;
+assert.doesNotThrow(oldWinTopRefresh);
+assert.equal(winTopWindow.raises, hiddenRaises, 'Never raise or show a hidden overlay');
 winTopFeature.close();
 assert.equal(winTopTimers.size, 0, 'Closing clears hover and topmost timers');
-assert.doesNotThrow(oldWinTopRefresh);
-assert.equal(winTopWindow.raises, hiddenRaises);
 await open();
 winTopWindow = windows.at(-1);
 assert.equal(winTopTimers.size, 2, 'Reopening creates one hover timer and one topmost timer');
@@ -3875,6 +3884,12 @@ testDisplay = { ...testDisplay, size: { height: 1080, width: 3840 } };
 testScreen.emit('display-metrics-changed');
 assert.equal(resolutionWindow.getBounds().height, firstHeight);
 resolutionFeature.close();
+assert.equal(
+    testScreen.listenerCount('display-metrics-changed'),
+    listenersBeforeOpen + 1,
+    'Hiding keeps the reused window listening for display changes',
+);
+resolutionFeature.dispose();
 assert.equal(testScreen.listenerCount('display-metrics-changed'), listenersBeforeOpen);
 assert.doesNotThrow(() => testScreen.emit('display-metrics-changed'));
 console.log(
@@ -4080,7 +4095,7 @@ for (const [platform, level] of [
     assert.equal(reopened.isDestroyed(), true);
     assert.equal(main.isAlwaysOnTop(), false);
     await open();
-    await requestSettings(windows.at(-1).webContents);
+    await requestSettings(lyricsWindow.webContents);
     const quittingSettings = windows.at(-1);
     feature.dispose();
     assert.equal(quittingSettings.isDestroyed(), true);
@@ -4163,7 +4178,7 @@ assert.equal(loadingSettings.visible, false);
 assert.equal(loadingSettings.isDestroyed(), true);
 TestWindow.prototype.loadFile = originalLoad;
 await open();
-loadingLyrics = windows.at(-1);
+// open() reuses loadingLyrics, so windows.at(-1) is the destroyed settings popup.
 await handlers.get('desktop-lyrics-open-settings')({ sender: loadingLyrics.webContents });
 const recoveredSettings = windows.at(-1);
 recoveredSettings.webContents.emit('render-process-gone', {}, { reason: 'crashed' });

@@ -51,6 +51,9 @@ export function initDesktopLyrics(
     let settingsReady = false;
     let fontDialogWindow: BrowserWindow | null = null;
     let savePosition: (() => void) | undefined;
+    let hoverTimer: ReturnType<typeof setInterval> | undefined;
+    let topTimer: ReturnType<typeof setInterval> | undefined;
+    let previousHovered: boolean | undefined;
     const loadSurface = (target: BrowserWindow, query: Record<string, string>) => {
         if (process.env.ELECTRON_RENDERER_URL) {
             const url = new URL(process.env.ELECTRON_RENDERER_URL);
@@ -80,7 +83,12 @@ export function initDesktopLyrics(
     };
 
     const getSnapshot = () => ({ revision: snapshotRevision, screenHeight, snapshot });
-    const sendSnapshot = () => window?.webContents.send('desktop-lyrics-snapshot', getSnapshot());
+    const sendSnapshot = () => {
+        // Hidden windows keep running but nothing consumes frames; a fresh snapshot is
+        // sent when they become visible again.
+        if (!window || window.isDestroyed() || !window.isVisible()) return;
+        window.webContents.send('desktop-lyrics-snapshot', getSnapshot());
+    };
     const updateState = () => {
         state = { ...state, revision: state.revision + 1 };
         const mainWindow = getMainWindow();
@@ -94,16 +102,11 @@ export function initDesktopLyrics(
     const releaseWindow = (target: BrowserWindow | null) => {
         if (!target || target.isDestroyed()) return;
         try {
-            // Drop the topmost band, then fade and hide before destroy so Windows DWM
-            // never keeps the last transparent frame as a stray strip.
+            // Drop the topmost band and hide before destroy so Windows DWM never keeps
+            // the last transparent frame as a stray strip.
             target.setAlwaysOnTop(false);
         } catch (error) {
             log.warn('Failed to clear desktop lyrics always-on-top before destroying', error);
-        }
-        try {
-            target.setOpacity(0);
-        } catch (error) {
-            log.warn('Failed to fade desktop lyrics before destroying', error);
         }
         try {
             target.hide();
@@ -112,13 +115,77 @@ export function initDesktopLyrics(
         }
         target.destroy();
     };
-    const dispose = () => {
-        try {
-            savePosition?.();
-        } catch (error) {
-            // Preserve disposal's existing handling of native getBounds failures.
-            log.warn('Failed to save desktop lyrics position', error);
+    const stopTimers = () => {
+        clearInterval(hoverTimer);
+        clearInterval(topTimer);
+        hoverTimer = undefined;
+        topTimer = undefined;
+        previousHovered = undefined;
+    };
+    const startTimers = () => {
+        stopTimers();
+        const target = window;
+        if (!target || target.isDestroyed()) return;
+        if (process.platform === 'win32') {
+            // Locked windows receive no blur when another topmost window covers them.
+            topTimer = setInterval(() => {
+                if (window && !window.isDestroyed() && window.isVisible()) keepOnTop();
+            }, 100);
         }
+        if (state.wayland) return;
+        // Native drag regions suppress DOM mouse events, so use screen coordinates.
+        hoverTimer = setInterval(() => {
+            const active = window;
+            if (!active || active.isDestroyed()) {
+                return;
+            }
+            // Locked passthrough receives no DOM events; skip sampling when nothing
+            // consumes the hover state. Unlocked controls are unaffected.
+            if (state.locked && !getSettings().fadeOnHoverLocked) {
+                // Forget the stale sample so unlocking republishes the real state.
+                previousHovered = undefined;
+                return;
+            }
+            const cursor = screen.getCursorScreenPoint();
+            const bounds = active.getBounds();
+            const hovered =
+                active.isVisible() &&
+                cursor.x >= bounds.x &&
+                cursor.x < bounds.x + bounds.width &&
+                cursor.y >= bounds.y &&
+                cursor.y < bounds.y + bounds.height;
+            if (hovered !== previousHovered) {
+                previousHovered = hovered;
+                active.webContents.send('desktop-lyrics-hover', hovered);
+            }
+        }, 150);
+    };
+    const showSurface = (target: BrowserWindow) => {
+        if (target.isDestroyed()) return;
+        if (!target.isVisible()) {
+            if (state.wayland) {
+                target.show();
+            } else {
+                // Avoid stealing focus from the user's active window.
+                target.showInactive();
+            }
+        }
+        if (!state.open) {
+            state = { ...state, open: true };
+            updateState();
+        }
+        sendSnapshot();
+    };
+    const dispose = () => {
+        if (window && !window.isDestroyed() && window.isVisible()) {
+            try {
+                savePosition?.();
+            } catch (error) {
+                // Preserve disposal's existing handling of native getBounds failures.
+                log.warn('Failed to save desktop lyrics position', error);
+            }
+        }
+        stopTimers();
         releaseWindow(settingsWindow);
         releaseWindow(window);
     };
@@ -131,7 +198,22 @@ export function initDesktopLyrics(
     };
     const close = () => {
         rememberOpen(false);
-        dispose();
+        // Persist the last position while the window still exists, then hide it. The
+        // window stays alive so reopening does not recreate a transparent surface.
+        try {
+            savePosition?.();
+        } catch (error) {
+            log.warn('Failed to save desktop lyrics position', error);
+        }
+        state = { ...state, locked: false, open: false };
+        updateState();
+        try {
+            window?.hide();
+        } catch (error) {
+            log.warn('Failed to hide desktop lyrics', error);
+        }
+        stopTimers();
+        releaseWindow(settingsWindow);
     };
     const keepOnTop = () => {
         if (!window || window.isDestroyed() || state.wayland) return;
@@ -416,8 +498,16 @@ export function initDesktopLyrics(
     });
     const open = async (input: unknown) => {
         labels = labelsSchema.parse(input);
-        if (window) {
-            onStateChange();
+        if (window && !window.isDestroyed()) {
+            // Reuse the hidden window: display metrics may have changed while it was
+            // hidden, and the persisted lock must be reapplied before it is shown.
+            const display = screen.getDisplayMatching(window.getBounds());
+            screenHeight = display.size.height * display.scaleFactor;
+            resizeWindow();
+            sendSettings(getSettings(screenHeight));
+            setLocked(store.get('desktop_lyrics_locked') === true);
+            showSurface(window);
+            rememberOpen(true);
             return state;
         }
         const saved = state.wayland
@@ -498,9 +588,8 @@ export function initDesktopLyrics(
             resizeWindow();
         };
         screen.on('display-metrics-changed', displayMetricsChanged);
-        let hoverTimer: ReturnType<typeof setInterval> | undefined;
-        let topTimer: ReturnType<typeof setInterval> | undefined;
         let positionTimer: ReturnType<typeof setTimeout> | undefined;
+        let showFallback: ReturnType<typeof setTimeout> | undefined;
         let pendingBounds: Electron.Rectangle | undefined = state.wayland
             ? undefined
             : lyricsWindow.getBounds();
@@ -521,9 +610,13 @@ export function initDesktopLyrics(
         window = lyricsWindow;
         sendSettings(getSettings(screenHeight));
         keepOnTop();
-        lyricsWindow.on('show', keepOnTop);
+        lyricsWindow.on('show', () => {
+            keepOnTop();
+            startTimers();
+        });
+        // A hidden overlay must not keep sampling the cursor or refreshing z-order.
+        lyricsWindow.on('hide', stopTimers);
         lyricsWindow.on('blur', keepOnTop);
-        state = { ...state, open: true };
         if (state.wayland) {
             log.warn('Desktop lyrics: native Wayland cannot guarantee always-on-top');
         }
@@ -534,13 +627,20 @@ export function initDesktopLyrics(
             dispose();
         });
         lyricsWindow.on('close', flushPosition);
+        lyricsWindow.once('ready-to-show', () => {
+            clearTimeout(showFallback);
+            showFallback = undefined;
+            showSurface(lyricsWindow);
+        });
         lyricsWindow.on('closed', () => {
             // destroy() skips close; flush the last move snapshot without reading a dead window.
             flushPosition();
-            savePosition = undefined;
+            clearTimeout(showFallback);
             screen.removeListener('display-metrics-changed', displayMetricsChanged);
-            clearInterval(hoverTimer);
-            clearInterval(topTimer);
+            stopTimers();
+            // A late closed event from an earlier window must not clear a reused one.
+            if (window !== lyricsWindow) return;
+            savePosition = undefined;
             window = null;
             settingsWindow?.destroy();
             snapshot = null;
@@ -560,49 +660,17 @@ export function initDesktopLyrics(
         try {
             // Apply before showing, so reopening a locked overlay never briefly intercepts clicks.
             setLocked(store.get('desktop_lyrics_locked') === true);
+            // Show only after the renderer has painted a transparent first frame.
             await loadSurface(lyricsWindow, { desktopLyrics: '1' });
             if (!lyricsWindow.isDestroyed()) {
                 rememberOpen(true);
-                if (state.wayland) {
-                    lyricsWindow.show();
-                } else {
-                    lyricsWindow.showInactive();
+                if (!lyricsWindow.isVisible()) {
+                    // Extremely slow or event-less renderers must still surface eventually.
+                    showFallback = setTimeout(() => {
+                        showFallback = undefined;
+                        showSurface(lyricsWindow);
+                    }, 2000);
                 }
-                if (process.platform === 'win32') {
-                    // Locked windows receive no blur when another topmost window covers them.
-                    topTimer = setInterval(() => {
-                        if (!lyricsWindow.isDestroyed() && lyricsWindow.isVisible()) keepOnTop();
-                    }, 100);
-                }
-                if (!state.wayland) {
-                    let previousHovered: boolean | undefined;
-                    // Native drag regions suppress DOM mouse events, so use screen coordinates.
-                    hoverTimer = setInterval(() => {
-                        if (lyricsWindow.isDestroyed()) {
-                            return;
-                        }
-                        // Locked passthrough receives no DOM events; skip sampling when
-                        // nothing consumes the hover state. Unlocked controls are unaffected.
-                        if (state.locked && !getSettings().fadeOnHoverLocked) {
-                            // Forget the stale sample so unlocking republishes the real state.
-                            previousHovered = undefined;
-                            return;
-                        }
-                        const cursor = screen.getCursorScreenPoint();
-                        const bounds = lyricsWindow.getBounds();
-                        const hovered =
-                            lyricsWindow.isVisible() &&
-                            cursor.x >= bounds.x &&
-                            cursor.x < bounds.x + bounds.width &&
-                            cursor.y >= bounds.y &&
-                            cursor.y < bounds.y + bounds.height;
-                        if (hovered !== previousHovered) {
-                            previousHovered = hovered;
-                            lyricsWindow.webContents.send('desktop-lyrics-hover', hovered);
-                        }
-                    }, 150);
-                }
-                sendSnapshot();
                 log.info('Desktop lyrics window opened');
             }
         } catch (error) {
