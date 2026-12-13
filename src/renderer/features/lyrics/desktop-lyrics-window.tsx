@@ -53,12 +53,42 @@ const DesktopLyricsWindow = () => {
     // Start transparent until playback is confirmed, so the first painted frame cannot
     // flash a stale or empty surface at startup.
     const [hidden, setHidden] = useState(settings.showOnlyWhenPlaying && !playing);
+    // A reused window keeps the last snapshot from before it was hidden. Remember the
+    // newest revision from the previous open session and gate the reopen until a newer
+    // snapshot arrives, so the surface never reveals stale playback.
+    const seenOpenRevision = useRef(-1);
+    const [snapshotGateOpen, setSnapshotGateOpen] = useState(false);
+    useEffect(() => {
+        if (!state.open) {
+            setSnapshotGateOpen(false);
+            return;
+        }
+        if (snapshotGateOpen) return;
+        if (update.revision > seenOpenRevision.current) {
+            setSnapshotGateOpen(true);
+            return;
+        }
+        // Paused or idle players may publish nothing: release the gate shortly so the
+        // window cannot stay permanently transparent.
+        const timer = setTimeout(() => setSnapshotGateOpen(true), 150);
+        return () => clearTimeout(timer);
+    }, [state.open, update.revision, snapshotGateOpen]);
+    useEffect(() => {
+        // Runs after the gate check above, so an opening render still compares against
+        // the previous session before this revision is adopted.
+        if (state.open) seenOpenRevision.current = update.revision;
+    }, [state.open, update.revision]);
+    const awaitingSnapshot = state.open && settings.showOnlyWhenPlaying && !snapshotGateOpen;
     const playedRef = useRef(false);
     useEffect(() => {
         // A hidden native window stays mounted; keep it transparent until it is shown
         // again and a fresh snapshot arrives.
         if (!state.open) {
             playedRef.current = false;
+            setHidden(true);
+            return;
+        }
+        if (awaitingSnapshot) {
             setHidden(true);
             return;
         }
@@ -75,7 +105,7 @@ const DesktopLyricsWindow = () => {
         }
         const timer = setTimeout(() => setHidden(true), 300);
         return () => clearTimeout(timer);
-    }, [playing, settings.showOnlyWhenPlaying, state.open]);
+    }, [awaitingSnapshot, playing, settings.showOnlyWhenPlaying, state.open]);
     useEffect(() => {
         setOffsetInput(update.snapshot?.offsetMs ?? 0);
     }, [update.snapshot?.offsetMs, update.snapshot?.trackKey]);

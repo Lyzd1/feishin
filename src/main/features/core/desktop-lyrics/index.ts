@@ -83,10 +83,11 @@ export function initDesktopLyrics(
     };
 
     const getSnapshot = () => ({ revision: snapshotRevision, screenHeight, snapshot });
-    const sendSnapshot = () => {
+    const sendSnapshot = (force = false) => {
         // Hidden windows keep running but nothing consumes frames; a fresh snapshot is
-        // sent when they become visible again.
-        if (!window || window.isDestroyed() || !window.isVisible()) return;
+        // sent when they become visible again. Reopening forces one while still hidden
+        // so the first composited frame already has the current lyrics.
+        if (!window || window.isDestroyed() || (!force && !window.isVisible())) return;
         window.webContents.send('desktop-lyrics-snapshot', getSnapshot());
     };
     const updateState = () => {
@@ -160,16 +161,30 @@ export function initDesktopLyrics(
             }
         }, 150);
     };
-    const showSurface = (target: BrowserWindow) => {
-        if (target.isDestroyed()) return;
-        if (!target.isVisible()) {
-            if (state.wayland) {
-                target.show();
-            } else {
-                // Avoid stealing focus from the user's active window.
-                target.showInactive();
-            }
+    const revealSurface = (target: BrowserWindow) => {
+        if (target.isVisible()) return;
+        if (state.wayland) {
+            target.show();
+        } else {
+            // Avoid stealing focus from the user's active window.
+            target.showInactive();
         }
+    };
+    const showSurface = (target: BrowserWindow, publishBeforeShow = false) => {
+        if (target.isDestroyed()) return;
+        if (publishBeforeShow) {
+            // A reused window may still hold the snapshot from before it was hidden.
+            // Push current lyrics, announce open, and only then show, so the renderer
+            // resolves its visibility before the compositor presents the surface.
+            sendSnapshot(true);
+            if (!state.open) {
+                state = { ...state, open: true };
+                updateState();
+            }
+            revealSurface(target);
+            return;
+        }
+        revealSurface(target);
         if (!state.open) {
             state = { ...state, open: true };
             updateState();
@@ -207,16 +222,46 @@ export function initDesktopLyrics(
         }
         state = { ...state, locked: false, open: false };
         updateState();
-        try {
-            window?.hide();
-        } catch (error) {
-            log.warn('Failed to hide desktop lyrics', error);
-        }
+        // Stop the topmost refresh before dropping the band, so nothing re-raises the
+        // window between these calls. Destroying the settings window also emits its
+        // closed handler, which is guarded by keepOnTop's visibility check.
         stopTimers();
+        if (window && !window.isDestroyed()) {
+            try {
+                // Drop the always-on-top band before hiding: a hidden topmost window
+                // leaves the native Windows shadow strip in the composition layer.
+                window.setAlwaysOnTop(false);
+            } catch (error) {
+                log.warn('Failed to clear desktop lyrics always-on-top before hiding', error);
+            }
+            try {
+                window.hide();
+            } catch (error) {
+                log.warn('Failed to hide desktop lyrics', error);
+            }
+        }
         releaseWindow(settingsWindow);
     };
-    const keepOnTop = () => {
+    const getAlwaysOnTopLevel = () =>
+        process.platform === 'darwin'
+            ? 'screen-saver'
+            : process.platform === 'win32'
+              ? 'pop-up-menu'
+              : undefined;
+    const restoreOnTop = () => {
         if (!window || window.isDestroyed() || state.wayland) return;
+        try {
+            // close() drops the band on Windows; a reused window must regain it before
+            // it is shown again.
+            window.setAlwaysOnTop(true, getAlwaysOnTopLevel());
+        } catch (error) {
+            log.warn('Failed to restore desktop lyrics always-on-top', error);
+        }
+    };
+    const keepOnTop = () => {
+        // Hidden windows must stay out of the topmost band, otherwise a hide/blur race
+        // can re-raise the surface close() just released.
+        if (!window || window.isDestroyed() || state.wayland || !window.isVisible()) return;
         try {
             // Windows uses one topmost band; keep only the settings window in front while open.
             if (settingsWindow?.isVisible() && !settingsWindow.isMinimized()) {
@@ -224,16 +269,9 @@ export function initDesktopLyrics(
                 return;
             }
             // Windows floating is placed behind the taskbar; keep this overlay above it.
-            window.setAlwaysOnTop(
-                true,
-                process.platform === 'darwin'
-                    ? 'screen-saver'
-                    : process.platform === 'win32'
-                      ? 'pop-up-menu'
-                      : undefined,
-            );
+            window.setAlwaysOnTop(true, getAlwaysOnTopLevel());
             // Raise without activating the app or taking focus from the user's other window.
-            if (window.isVisible() && process.platform !== 'linux') window.moveTop();
+            if (process.platform !== 'linux') window.moveTop();
         } catch (error) {
             log.warn('Failed to maintain desktop lyrics always-on-top', error);
         }
@@ -506,7 +544,9 @@ export function initDesktopLyrics(
             resizeWindow();
             sendSettings(getSettings(screenHeight));
             setLocked(store.get('desktop_lyrics_locked') === true);
-            showSurface(window);
+            // Reapply the topmost band dropped by close() before revealing the window.
+            restoreOnTop();
+            showSurface(window, true);
             rememberOpen(true);
             return state;
         }
