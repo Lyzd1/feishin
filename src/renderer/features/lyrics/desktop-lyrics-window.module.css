@@ -42,6 +42,11 @@
     transform: translateY(6px) scale(0.98);
 }
 
+/* Reuse .window's opacity transition; no transform so the resting cursor sees no jump. */
+.window[data-locked='true'][data-hover-fade='true'][data-hovered='true'] {
+    opacity: 0;
+}
+
 .window[data-transparent='false'] {
     background-color: rgb(255 255 255 / var(--desktop-background-opacity));
     border-radius: 12px;

@@ -231,6 +231,7 @@ export const desktopLyricsSettingsSchema = z.preprocess(
         .object({
             backgroundOpacity: z.number().int().min(0).max(100).default(35),
             displayMode: z.enum(['both', 'original', 'translation']),
+            fadeOnHoverLocked: z.boolean().default(true),
             font: desktopLyricsFontSchema,
             fontColor: desktopLyricsColorSchema.default('#ffffff'),
             fontGradient: z.boolean().default(false),
@@ -301,6 +302,7 @@ export const desktopLyricsSettingsSchema = z.preprocess(
 export const defaultDesktopLyricsSettings: DesktopLyricsSettings = {
     backgroundOpacity: 10,
     displayMode: 'both',
+    fadeOnHoverLocked: true,
     font: { builtIn: 'Poppins', custom: null, system: null, type: 'builtIn' },
     fontColor: 'rgb(255, 64, 64)',
     fontGradient: true,

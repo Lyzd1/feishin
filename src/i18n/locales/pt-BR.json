@@ -992,6 +992,8 @@
         "singleLineDescription": "Mostre apenas o grupo atual e oculte o próximo.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Fundo transparente; desative para um fundo branco arredondado.",
         "fontColor": "Letra em destaque · Cor do texto",
         "fontColorDescription": "Letra em destaque · Estas configurações se aplicam apenas a esta linha.",

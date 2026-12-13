@@ -31,6 +31,8 @@
         "singleLineDescription": "Afișează doar grupul curent, ascunde următorul.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Fundal transparent; dezactivarea afișează un fundal alb rotunjit.",
         "fontColor": "Versuri evidențiate · Culoarea textului",
         "fontColorDescription": "Versuri evidențiate · Aceste setări se aplică numai acestui rând.",

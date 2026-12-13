@@ -581,6 +581,13 @@ export function initDesktopLyrics(
                         if (lyricsWindow.isDestroyed()) {
                             return;
                         }
+                        // Locked passthrough receives no DOM events; skip sampling when
+                        // nothing consumes the hover state. Unlocked controls are unaffected.
+                        if (state.locked && !getSettings().fadeOnHoverLocked) {
+                            // Forget the stale sample so unlocking republishes the real state.
+                            previousHovered = undefined;
+                            return;
+                        }
                         const cursor = screen.getCursorScreenPoint();
                         const bounds = lyricsWindow.getBounds();
                         const hovered =

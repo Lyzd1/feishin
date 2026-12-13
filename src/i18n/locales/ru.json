@@ -1683,6 +1683,8 @@
         "singleLineDescription": "Показывать только текущую группу, скрывать следующую.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Прозрачный фон; при отключении белый фон со скруглёнными углами.",
         "fontColor": "Выделенный текст · Цвет текста",
         "fontColorDescription": "Выделенный текст · Эти настройки применяются только к этой строке.",

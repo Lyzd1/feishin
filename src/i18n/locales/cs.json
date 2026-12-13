@@ -1691,6 +1691,8 @@
         "singleLineDescription": "Zobrazit jen aktuální skupinu, další skrýt.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Průhledné pozadí; po vypnutí bílé se zaoblenými rohy.",
         "fontColor": "Zvýrazněný text · Barva textu",
         "fontColorDescription": "Zvýrazněný text · Tato nastavení platí pouze pro tento řádek.",

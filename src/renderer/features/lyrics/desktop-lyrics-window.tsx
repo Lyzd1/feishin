@@ -270,8 +270,10 @@ const DesktopLyricsWindow = () => {
             className={styles.window}
             data-current-on-bottom={currentOnBottom}
             data-hidden={hidden}
+            data-hover-fade={settings.fadeOnHoverLocked}
             data-hovered={hovered}
             data-layout={settings.layout}
+            data-locked={state.locked}
             data-offset-open={offsetOpen}
             data-shadow={settings.shadow}
             data-single-line={settings.singleLine}

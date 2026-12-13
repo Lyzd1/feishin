@@ -854,6 +854,8 @@
         "singleLineDescription": "Vis bare nåværende gruppe og skjul neste.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Gjennomsiktig bakgrunn; slå av for en avrundet hvit bakgrunn.",
         "fontColor": "Fremhevet sangtekst · Tekstfarge",
         "fontColorDescription": "Fremhevet sangtekst · Disse innstillingene gjelder bare denne linjen.",

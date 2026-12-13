@@ -651,6 +651,8 @@
         "singleLineDescription": "Prikaži le trenutno skupino, naslednjo skrij.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Prosojno ozadje; izklop prikaže belo ozadje z zaobljenimi robovi.",
         "fontColor": "Poudarjeno besedilo · Barva besedila",
         "fontColorDescription": "Poudarjeno besedilo · Te nastavitve veljajo samo za to vrstico.",

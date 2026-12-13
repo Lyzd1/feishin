@@ -200,6 +200,8 @@
         "singleLineDescription": "แสดงเฉพาะกลุ่มปัจจุบันและซ่อนกลุ่มถัดไป",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "พื้นหลังโปร่งใส ปิดเพื่อใช้พื้นหลังสีขาวมุมมน",
         "fontColor": "เนื้อเพลงเน้น · สีข้อความ",
         "fontColorDescription": "เนื้อเพลงเน้น · การตั้งค่าเหล่านี้ใช้กับบรรทัดนี้เท่านั้น",

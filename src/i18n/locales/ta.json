@@ -1336,6 +1336,8 @@
         "singleLineDescription": "தற்போதைய குழுவை மட்டும் காட்டி அடுத்ததை மறைக்கவும்.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "வெளிப்படையான பின்னணி; அணைத்தால் வட்ட மூலைகளுள்ள வெள்ளைப் பின்னணி.",
         "fontColor": "வலியுறுத்தப்பட்ட வரிகள் · உரை நிறம்",
         "fontColorDescription": "வலியுறுத்தப்பட்ட வரிகள் · இந்த அமைப்புகள் இந்த வரிக்கு மட்டுமே பொருந்தும்.",

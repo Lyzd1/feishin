@@ -206,6 +206,8 @@
         "singleLineDescription": "Visa bara aktuell grupp och dölj nästa.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Genomskinlig bakgrund; avstängt ger en rundad vit bakgrund.",
         "fontColor": "Framhävd låttext · Textfärg",
         "fontColorDescription": "Framhävd låttext · Dessa inställningar gäller bara denna rad.",

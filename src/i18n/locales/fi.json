@@ -1040,6 +1040,8 @@
         "singleLineDescription": "Näytä vain nykyinen ryhmä ja piilota seuraava.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Läpinäkyvä tausta; pois päältä pyöristetty valkoinen tausta.",
         "fontColor": "Korostettu sanoitus · Tekstin väri",
         "fontColorDescription": "Korostettu sanoitus · Nämä asetukset koskevat vain tätä riviä.",

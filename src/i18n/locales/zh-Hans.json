@@ -1541,6 +1541,8 @@
         "singleLineDescription": "只显示当前时间戳的歌词组，不显示下一组。",
         "showOnlyWhenPlaying": "仅播放时显示",
         "showOnlyWhenPlayingDescription": "暂停或未播放时自动隐藏桌面歌词，带淡出效果。",
+        "fadeOnHoverLocked": "锁定后悬停隐藏",
+        "fadeOnHoverLockedDescription": "锁定桌面歌词后，鼠标停留在歌词上时自动淡出，移开后恢复显示。",
         "transparentBackgroundDescription": "开启时背景透明；关闭时显示带圆角的白色背景。",
         "fontColor": "重点歌词 · 文字颜色",
         "fontColorDescription": "重点歌词 · 这些设置仅应用于这一行歌词。",

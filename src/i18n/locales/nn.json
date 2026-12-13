@@ -246,6 +246,8 @@
         "singleLineDescription": "Vis berre noverande gruppe og skjul neste.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Gjennomsiktig bakgrunn; slå av for ein avrunda kvit bakgrunn.",
         "fontColor": "Framheva songtekst · Tekstfarge",
         "fontColorDescription": "Framheva songtekst · Desse innstillingane gjeld berre denne linja.",

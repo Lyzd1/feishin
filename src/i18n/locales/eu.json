@@ -1335,6 +1335,8 @@
         "singleLineDescription": "Uneko taldea bakarrik erakutsi eta hurrengoa ezkutatu.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Atzeko plano gardena; desaktibatuta zuri biribildua.",
         "fontColor": "Letra nabarmenduak · Testuaren kolorea",
         "fontColorDescription": "Letra nabarmenduak · Ezarpen hauek lerro honi soilik aplikatzen zaizkio.",

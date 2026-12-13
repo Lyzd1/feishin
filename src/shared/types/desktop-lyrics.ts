@@ -15,6 +15,7 @@ export type DesktopLyricsLabels = {
 export type DesktopLyricsSettings = {
     backgroundOpacity: number;
     displayMode: 'both' | 'original' | 'translation';
+    fadeOnHoverLocked: boolean;
     font: DesktopLyricsFont;
     fontColor: string;
     fontGradient: boolean;

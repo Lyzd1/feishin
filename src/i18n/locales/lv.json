@@ -1444,6 +1444,8 @@
         "singleLineDescription": "Rādīt tikai pašreizējo grupu, paslēpt nākamo.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Caurspīdīgs fons; izslēdzot balts fons ar noapaļotiem stūriem.",
         "fontColor": "Izceltie vārdi · Teksta krāsa",
         "fontColorDescription": "Izceltie vārdi · Šie iestatījumi attiecas tikai uz šo rindu.",

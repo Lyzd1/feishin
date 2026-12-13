@@ -1686,6 +1686,8 @@
         "singleLineDescription": "只顯示目前時間戳記的歌詞組，不顯示下一組。",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "開啟時背景透明；關閉時顯示帶圓角的白色背景。",
         "fontColor": "重點歌詞 · 文字顏色",
         "fontColorDescription": "重點歌詞 · 這些設定僅套用於這一行歌詞。",

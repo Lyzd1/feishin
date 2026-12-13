@@ -26,6 +26,8 @@
         "singleLineDescription": "Ipakita lang ang kasalukuyang pangkat at itago ang susunod.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Transparent na background; patayin para sa puting background na bilugan ang sulok.",
         "fontColor": "Binibigyang-diin na lyrics · Kulay ng teksto",
         "fontColorDescription": "Binibigyang-diin na lyrics · Ang mga setting na ito ay para lamang sa linyang ito.",

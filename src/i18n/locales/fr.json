@@ -1692,6 +1692,8 @@
         "singleLineDescription": "Afficher uniquement le groupe actuel et masquer le suivant.",
         "showOnlyWhenPlaying": "Only show while playing",
         "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
+        "fadeOnHoverLocked": "Fade on hover when locked",
+        "fadeOnHoverLockedDescription": "When desktop lyrics are locked, fade them out while the mouse rests on them and restore them when it moves away.",
         "transparentBackgroundDescription": "Fond transparent ; désactiver pour un fond blanc aux coins arrondis.",
         "fontColor": "Paroles mises en avant · Couleur du texte",
         "fontColorDescription": "Paroles mises en avant · Ces réglages s’appliquent uniquement à cette ligne.",
