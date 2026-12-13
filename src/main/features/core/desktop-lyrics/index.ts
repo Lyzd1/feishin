@@ -91,15 +91,36 @@ export function initDesktopLyrics(
         settingsWindow?.webContents.send('desktop-lyrics-state', state);
         onStateChange();
     };
+    const releaseWindow = (target: BrowserWindow | null) => {
+        if (!target || target.isDestroyed()) return;
+        try {
+            // Drop the topmost band, then fade and hide before destroy so Windows DWM
+            // never keeps the last transparent frame as a stray strip.
+            target.setAlwaysOnTop(false);
+        } catch (error) {
+            log.warn('Failed to clear desktop lyrics always-on-top before destroying', error);
+        }
+        try {
+            target.setOpacity(0);
+        } catch (error) {
+            log.warn('Failed to fade desktop lyrics before destroying', error);
+        }
+        try {
+            target.hide();
+        } catch (error) {
+            log.warn('Failed to hide desktop lyrics before destroying', error);
+        }
+        target.destroy();
+    };
     const dispose = () => {
-        settingsWindow?.destroy();
         try {
             savePosition?.();
         } catch (error) {
             // Preserve disposal's existing handling of native getBounds failures.
             log.warn('Failed to save desktop lyrics position', error);
         }
-        window?.destroy();
+        releaseWindow(settingsWindow);
+        releaseWindow(window);
     };
     const rememberOpen = (open: boolean) => {
         try {
