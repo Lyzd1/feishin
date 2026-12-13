@@ -1689,6 +1689,8 @@
         "shadowDescription": "Ombra fosca darrere del text.",
         "showTranslationDescription": "Original i traducció / Només traducció / Només original",
         "singleLineDescription": "Mostrar només el grup actual i ocultar el següent.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Fons transparent; desactivar per a un fons blanc arrodonit.",
         "fontColor": "Lletra destacada · Color del text",
         "fontColorDescription": "Lletra destacada · Aquests ajustos només s’apliquen a aquesta línia.",

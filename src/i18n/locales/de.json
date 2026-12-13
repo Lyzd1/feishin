@@ -1532,6 +1532,8 @@
         "shadowDescription": "Dunklen Schatten hinter dem Text hinzufügen.",
         "showTranslationDescription": "Original und Übersetzung / Nur Übersetzung / Nur Original",
         "singleLineDescription": "Nur die aktuelle Zeitgruppe anzeigen, die nächste ausblenden.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Transparenter Hintergrund; ausgeschaltet erscheint ein abgerundeter weißer Hintergrund.",
         "fontColor": "Hervorgehobener Liedtext · Textfarbe",
         "fontColorDescription": "Hervorgehobener Liedtext · Diese Einstellungen gelten nur für diese Liedtextzeile.",

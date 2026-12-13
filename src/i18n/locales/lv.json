@@ -1442,6 +1442,8 @@
         "shadowDescription": "Tumša ēna aiz teksta.",
         "showTranslationDescription": "Oriģināls un tulkojums / Tikai tulkojums / Tikai oriģināls",
         "singleLineDescription": "Rādīt tikai pašreizējo grupu, paslēpt nākamo.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Caurspīdīgs fons; izslēdzot balts fons ar noapaļotiem stūriem.",
         "fontColor": "Izceltie vārdi · Teksta krāsa",
         "fontColorDescription": "Izceltie vārdi · Šie iestatījumi attiecas tikai uz šo rindu.",

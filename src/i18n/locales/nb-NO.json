@@ -852,6 +852,8 @@
         "shadowDescription": "Mørk skygge bak teksten.",
         "showTranslationDescription": "Original og oversettelse / Bare oversettelse / Bare original",
         "singleLineDescription": "Vis bare nåværende gruppe og skjul neste.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Gjennomsiktig bakgrunn; slå av for en avrundet hvit bakgrunn.",
         "fontColor": "Fremhevet sangtekst · Tekstfarge",
         "fontColorDescription": "Fremhevet sangtekst · Disse innstillingene gjelder bare denne linjen.",

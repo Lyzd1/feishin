@@ -49,6 +49,17 @@ const DesktopLyricsWindow = () => {
     const [offsetInput, setOffsetInput] = useState<number | string>(0);
     const [savedSettings, setSettings] = useState(defaultDesktopLyricsSettings);
     const settings = getEffectiveDesktopLyricsSettings(savedSettings);
+    const playing = update.snapshot?.playing === true;
+    const [hidden, setHidden] = useState(false);
+    useEffect(() => {
+        if (!settings.showOnlyWhenPlaying || playing) {
+            setHidden(false);
+            return;
+        }
+        // Debounce the hide so transient snapshot gaps between tracks do not blink.
+        const timer = setTimeout(() => setHidden(true), 300);
+        return () => clearTimeout(timer);
+    }, [playing, settings.showOnlyWhenPlaying]);
     useEffect(() => {
         setOffsetInput(update.snapshot?.offsetMs ?? 0);
     }, [update.snapshot?.offsetMs, update.snapshot?.trackKey]);
@@ -258,6 +269,7 @@ const DesktopLyricsWindow = () => {
         <div
             className={styles.window}
             data-current-on-bottom={currentOnBottom}
+            data-hidden={hidden}
             data-hovered={hovered}
             data-layout={settings.layout}
             data-offset-open={offsetOpen}

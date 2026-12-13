@@ -106,6 +106,8 @@
         "shadowDescription": "Sombra escura detrás do texto.",
         "showTranslationDescription": "Orixinal e tradución / Só tradución / Só orixinal",
         "singleLineDescription": "Mostrar só o grupo actual e ocultar o seguinte.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Fondo transparente; desactivar para un fondo branco arredondado.",
         "fontColor": "Letra destacada · Cor do texto",
         "fontColorDescription": "Letra destacada · Estes axustes só se aplican a esta liña.",

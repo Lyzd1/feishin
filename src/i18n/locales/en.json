@@ -1709,6 +1709,8 @@
         "shadowDescription": "Add a dark shadow behind the text.",
         "showTranslationDescription": "Original and translation / Translation only / Original only",
         "singleLineDescription": "Show only the current timestamp group; hide the next group.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Use a transparent background. Turn off to show a rounded white background.",
         "fontColor": "Emphasized lyrics · Text color",
         "fontColorDescription": "Emphasized lyrics · These settings apply only to this lyric line.",

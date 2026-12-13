@@ -260,6 +260,8 @@ export const desktopLyricsSettingsSchema = z.preprocess(
             outlineColor: desktopLyricsColorSchema.default('#000000'),
             rollingMode: z.boolean().default(false),
             shadow: z.boolean(),
+            // Missing in settings saved before this option existed; the default keeps them parsing.
+            showOnlyWhenPlaying: z.boolean().default(true),
             showTranslation: z.boolean().default(true),
             singleLine: z.boolean().default(false),
             splitSlashLyrics: z.boolean().default(true),
@@ -317,6 +319,7 @@ export const defaultDesktopLyricsSettings: DesktopLyricsSettings = {
     outlineColor: 'rgb(0, 0, 0)',
     rollingMode: true,
     shadow: true,
+    showOnlyWhenPlaying: true,
     showTranslation: true,
     singleLine: false,
     splitSlashLyrics: true,

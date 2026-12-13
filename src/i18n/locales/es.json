@@ -1689,6 +1689,8 @@
         "shadowDescription": "Añadir una sombra oscura al texto.",
         "showTranslationDescription": "Original y traducción / Solo traducción / Solo original",
         "singleLineDescription": "Mostrar solo el grupo actual y ocultar el siguiente.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Fondo transparente; desactivar para un fondo blanco redondeado.",
         "fontColor": "Letra destacada · Color del texto",
         "fontColorDescription": "Letra destacada · Estos ajustes solo se aplican a esta línea.",

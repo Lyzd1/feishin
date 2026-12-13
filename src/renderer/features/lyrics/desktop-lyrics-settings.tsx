@@ -493,6 +493,7 @@ export const DesktopLyricsSettingsSection = ({ compact = false }: { compact?: bo
         'splitSlashLyrics',
         'singleLine',
         ...(!settings.singleLine ? (['rollingMode'] as const) : []),
+        'showOnlyWhenPlaying',
         'shadow',
         'translationIndependent',
     ] as const)
@@ -544,6 +545,7 @@ export const DesktopLyricsSettingsSection = ({ compact = false }: { compact?: bo
     const order = [
         'title',
         'singleLine',
+        'showOnlyWhenPlaying',
         'showTranslation',
         'translationBelow',
         'splitSlashLyrics',

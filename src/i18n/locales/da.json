@@ -1310,6 +1310,8 @@
         "shadowDescription": "Mørk skygge bag teksten.",
         "showTranslationDescription": "Original og oversættelse / Kun oversættelse / Kun original",
         "singleLineDescription": "Vis kun den aktuelle gruppe og skjul den næste.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Gennemsigtig baggrund; slå fra for en afrundet hvid baggrund.",
         "fontColor": "Fremhævet tekst · Tekstfarve",
         "fontColorDescription": "Fremhævet tekst · Disse indstillinger gælder kun denne linje.",

@@ -1333,6 +1333,8 @@
         "shadowDescription": "Testuaren atzeko itzal iluna.",
         "showTranslationDescription": "Jatorrizkoa eta itzulpena / Itzulpena bakarrik / Jatorrizkoa bakarrik",
         "singleLineDescription": "Uneko taldea bakarrik erakutsi eta hurrengoa ezkutatu.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Atzeko plano gardena; desaktibatuta zuri biribildua.",
         "fontColor": "Letra nabarmenduak · Testuaren kolorea",
         "fontColorDescription": "Letra nabarmenduak · Ezarpen hauek lerro honi soilik aplikatzen zaizkio.",

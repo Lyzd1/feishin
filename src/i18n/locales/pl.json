@@ -1689,6 +1689,8 @@
         "shadowDescription": "Dodaj ciemny cień pod tekstem.",
         "showTranslationDescription": "Oryginał i tłumaczenie / Tylko tłumaczenie / Tylko oryginał",
         "singleLineDescription": "Pokaż tylko bieżącą grupę i ukryj następną.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Przezroczyste tło; wyłącz, aby uzyskać białe tło z zaokrąglonymi rogami.",
         "fontColor": "Wyróżniony tekst · Kolor tekstu",
         "fontColorDescription": "Wyróżniony tekst · Te ustawienia dotyczą tylko tego wiersza.",

@@ -33,6 +33,7 @@ export type DesktopLyricsSettings = {
     outlineColor: string;
     rollingMode: boolean;
     shadow: boolean;
+    showOnlyWhenPlaying: boolean;
     // Legacy compatibility value, derived from displayMode. UI uses the three modes.
     showTranslation: boolean;
     singleLine: boolean;

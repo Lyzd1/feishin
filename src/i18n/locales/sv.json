@@ -204,6 +204,8 @@
         "shadowDescription": "Mörk skugga bakom texten.",
         "showTranslationDescription": "Original och översättning / Bara översättning / Bara original",
         "singleLineDescription": "Visa bara aktuell grupp och dölj nästa.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Genomskinlig bakgrund; avstängt ger en rundad vit bakgrund.",
         "fontColor": "Framhävd låttext · Textfärg",
         "fontColorDescription": "Framhävd låttext · Dessa inställningar gäller bara denna rad.",

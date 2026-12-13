@@ -824,6 +824,8 @@
         "shadowDescription": "Tmavý tieň za textom.",
         "showTranslationDescription": "Originál a preklad / Len preklad / Len originál",
         "singleLineDescription": "Zobraziť len aktuálnu skupinu, ďalšiu skryť.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Priehľadné pozadie; po vypnutí biele so zaoblenými rohmi.",
         "fontColor": "Zvýraznený text · Farba textu",
         "fontColorDescription": "Zvýraznený text · Tieto nastavenia platia iba pre tento riadok.",

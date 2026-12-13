@@ -1639,6 +1639,8 @@
         "shadowDescription": "Tambahkan bayangan gelap di belakang teks.",
         "showTranslationDescription": "Asli dan terjemahan / Terjemahan saja / Asli saja",
         "singleLineDescription": "Tampilkan hanya grup saat ini, sembunyikan berikutnya.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Latar transparan; nonaktifkan untuk latar putih bersudut membulat.",
         "fontColor": "Lirik utama yang ditonjolkan · Warna teks",
         "fontColorDescription": "Lirik utama yang ditonjolkan · Pengaturan ini hanya berlaku untuk baris ini.",

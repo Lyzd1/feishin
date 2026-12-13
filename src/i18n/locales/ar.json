@@ -503,6 +503,8 @@
         "shadowDescription": "أضف ظلاً داكناً خلف النص.",
         "showTranslationDescription": "الأصل والترجمة / الترجمة فقط / الأصل فقط",
         "singleLineDescription": "اعرض المجموعة الحالية فقط وأخفِ التالية.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "خلفية شفافة؛ تعطيلها يعرض خلفية بيضاء بزوايا مستديرة.",
         "fontColor": "الكلمات البارزة · لون النص",
         "fontColorDescription": "الكلمات البارزة · تنطبق هذه الإعدادات على هذا السطر فقط.",

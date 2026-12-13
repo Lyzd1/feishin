@@ -649,6 +649,8 @@
         "shadowDescription": "Temna senca za besedilom.",
         "showTranslationDescription": "Izvirnik in prevod / Samo prevod / Samo izvirnik",
         "singleLineDescription": "Prikaži le trenutno skupino, naslednjo skrij.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Prosojno ozadje; izklop prikaže belo ozadje z zaobljenimi robovi.",
         "fontColor": "Poudarjeno besedilo · Barva besedila",
         "fontColorDescription": "Poudarjeno besedilo · Te nastavitve veljajo samo za to vrstico.",

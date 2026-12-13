@@ -1690,6 +1690,8 @@
         "shadowDescription": "Ajouter une ombre sombre au texte.",
         "showTranslationDescription": "Original et traduction / Traduction seule / Original seul",
         "singleLineDescription": "Afficher uniquement le groupe actuel et masquer le suivant.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Fond transparent ; désactiver pour un fond blanc aux coins arrondis.",
         "fontColor": "Paroles mises en avant · Couleur du texte",
         "fontColorDescription": "Paroles mises en avant · Ces réglages s’appliquent uniquement à cette ligne.",

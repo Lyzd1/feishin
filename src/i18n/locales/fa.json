@@ -629,6 +629,8 @@
         "shadowDescription": "سایه تیره پشت متن.",
         "showTranslationDescription": "اصل و ترجمه / فقط ترجمه / فقط اصل",
         "singleLineDescription": "فقط گروه فعلی را نشان دهید و بعدی را پنهان کنید.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "پس‌زمینه شفاف؛ با خاموش کردن، پس‌زمینه سفید با گوشه‌های گرد نمایش داده می‌شود.",
         "fontColor": "متن برجسته · رنگ متن",
         "fontColorDescription": "متن برجسته · این تنظیمات فقط بر این سطر اعمال می‌شوند.",

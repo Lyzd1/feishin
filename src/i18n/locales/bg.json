@@ -20,6 +20,8 @@
         "shadowDescription": "Тъмна сянка зад текста.",
         "showTranslationDescription": "Оригинал и превод / Само превод / Само оригинал",
         "singleLineDescription": "Показва само текущата група, скрива следващата.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Прозрачен фон; изключването показва заоблен бял фон.",
         "fontColor": "Акцентиран текст · Цвят на текста",
         "fontColorDescription": "Акцентиран текст · Тези настройки важат само за този ред.",

@@ -754,6 +754,8 @@
         "shadowDescription": "글자 뒤에 검은 그림자를 추가합니다.",
         "showTranslationDescription": "원문과 번역 / 번역만 / 원문만",
         "singleLineDescription": "현재 시간 그룹만 표시하고 다음 그룹은 숨깁니다.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "켜면 배경이 투명해지고 끄면 둥근 흰색 배경이 표시됩니다.",
         "fontColor": "강조 가사 · 텍스트 색상",
         "fontColorDescription": "강조 가사 · 이 설정은 해당 가사 행에만 적용됩니다.",

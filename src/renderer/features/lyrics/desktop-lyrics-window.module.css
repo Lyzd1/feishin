@@ -30,7 +30,16 @@
     overflow: hidden;
     color: var(--theme-colors-foreground, white);
     user-select: none;
+    transition:
+        opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 360ms cubic-bezier(0.4, 0, 0.2, 1);
     -webkit-app-region: drag;
+}
+
+.window[data-hidden='true'] {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
 }
 
 .window[data-transparent='false'] {
@@ -269,4 +278,10 @@
 /* Keep ruby inside the span's clipping box, including next-line ellipsis. */
 .line span:has(ruby) {
     padding-top: 0.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .window {
+        transition: none;
+    }
 }

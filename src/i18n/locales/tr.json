@@ -1007,6 +1007,8 @@
         "shadowDescription": "Metnin arkasına koyu gölge ekleyin.",
         "showTranslationDescription": "Orijinal ve çeviri / Yalnızca çeviri / Yalnızca orijinal",
         "singleLineDescription": "Yalnızca mevcut grubu gösterin, sonrakini gizleyin.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Şeffaf arka plan; kapatılınca yuvarlatılmış beyaz arka plan görünür.",
         "fontColor": "Vurgulanan sözler · Metin rengi",
         "fontColorDescription": "Vurgulanan sözler · Bu ayarlar yalnızca bu satıra uygulanır.",

@@ -1689,6 +1689,8 @@
         "shadowDescription": "Додати темну тінь до тексту.",
         "showTranslationDescription": "Оригінал і переклад / Лише переклад / Лише оригінал",
         "singleLineDescription": "Показувати лише поточну групу, приховувати наступну.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Прозоре тло; при вимкненні біле тло із заокругленими кутами.",
         "fontColor": "Виділений текст · Колір тексту",
         "fontColorDescription": "Виділений текст · Ці налаштування застосовуються лише до цього рядка.",

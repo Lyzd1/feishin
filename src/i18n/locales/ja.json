@@ -1616,6 +1616,8 @@
         "shadowDescription": "文字に黒い影を付けます。",
         "showTranslationDescription": "原文と翻訳 / 翻訳のみ / 原文のみ",
         "singleLineDescription": "現在の時刻のグループのみ表示し、次のグループは非表示にします。",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "オンで背景を透明にし、オフで角丸の白い背景を表示します。",
         "fontColor": "強調歌詞 · 文字色",
         "fontColorDescription": "強調歌詞 · この設定はこの歌詞行のみに適用されます。",

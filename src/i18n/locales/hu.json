@@ -1120,6 +1120,8 @@
         "shadowDescription": "Sötét árnyék a szöveg mögött.",
         "showTranslationDescription": "Eredeti és fordítás / Csak fordítás / Csak eredeti",
         "singleLineDescription": "Csak az aktuális csoport látszik, a következő rejtve marad.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Átlátszó háttér; kikapcsolva lekerekített fehér háttér.",
         "fontColor": "Kiemelt dalszöveg · Szövegszín",
         "fontColorDescription": "Kiemelt dalszöveg · Ezek a beállítások csak erre a sorra vonatkoznak.",

@@ -1681,6 +1681,8 @@
         "shadowDescription": "Добавить тёмную тень к тексту.",
         "showTranslationDescription": "Оригинал и перевод / Только перевод / Только оригинал",
         "singleLineDescription": "Показывать только текущую группу, скрывать следующую.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Прозрачный фон; при отключении белый фон со скруглёнными углами.",
         "fontColor": "Выделенный текст · Цвет текста",
         "fontColorDescription": "Выделенный текст · Эти настройки применяются только к этой строке.",

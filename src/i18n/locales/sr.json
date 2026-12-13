@@ -638,6 +638,8 @@
         "shadowDescription": "Тамна сенка иза текста.",
         "showTranslationDescription": "Оригинал и превод / Само превод / Само оригинал",
         "singleLineDescription": "Приказује само тренутну групу, скрива следећу.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Провидна позадина; искључивање приказује белу заобљену позадину.",
         "fontColor": "Истакнути текст · Боја текста",
         "fontColorDescription": "Истакнути текст · Ова подешавања важе само за овај ред.",

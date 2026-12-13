@@ -244,6 +244,8 @@
         "shadowDescription": "Mørk skugge bak teksten.",
         "showTranslationDescription": "Original og omsetjing / Berre omsetjing / Berre original",
         "singleLineDescription": "Vis berre noverande gruppe og skjul neste.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Gjennomsiktig bakgrunn; slå av for ein avrunda kvit bakgrunn.",
         "fontColor": "Framheva songtekst · Tekstfarge",
         "fontColorDescription": "Framheva songtekst · Desse innstillingane gjeld berre denne linja.",

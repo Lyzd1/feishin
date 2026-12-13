@@ -1663,6 +1663,8 @@
         "shadowDescription": "Tume vari teksti taga.",
         "showTranslationDescription": "Originaal ja tõlge / Ainult tõlge / Ainult originaal",
         "singleLineDescription": "Näita ainult praegust rühma, peida järgmine.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Läbipaistev taust; väljalülitamisel ümardatud valge taust.",
         "fontColor": "Esiletõstetud sõnad · Teksti värv",
         "fontColorDescription": "Esiletõstetud sõnad · Need seaded kehtivad ainult sellele reale.",

@@ -1585,6 +1585,8 @@
         "shadowDescription": "Voeg een donkere schaduw toe aan de tekst.",
         "showTranslationDescription": "Origineel en vertaling / Alleen vertaling / Alleen origineel",
         "singleLineDescription": "Toon alleen de huidige groep en verberg de volgende.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Transparante achtergrond; uitgeschakeld verschijnt een afgeronde witte achtergrond.",
         "fontColor": "Benadrukte songtekst · Tekstkleur",
         "fontColorDescription": "Benadrukte songtekst · Deze instellingen gelden alleen voor deze regel.",

@@ -198,6 +198,8 @@
         "shadowDescription": "เพิ่มเงาสีเข้มด้านหลังข้อความ",
         "showTranslationDescription": "ต้นฉบับและคำแปล / คำแปลเท่านั้น / ต้นฉบับเท่านั้น",
         "singleLineDescription": "แสดงเฉพาะกลุ่มปัจจุบันและซ่อนกลุ่มถัดไป",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "พื้นหลังโปร่งใส ปิดเพื่อใช้พื้นหลังสีขาวมุมมน",
         "fontColor": "เนื้อเพลงเน้น · สีข้อความ",
         "fontColorDescription": "เนื้อเพลงเน้น · การตั้งค่าเหล่านี้ใช้กับบรรทัดนี้เท่านั้น",

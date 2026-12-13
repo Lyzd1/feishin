@@ -29,6 +29,8 @@
         "shadowDescription": "Umbră întunecată în spatele textului.",
         "showTranslationDescription": "Original și traducere / Doar traducere / Doar original",
         "singleLineDescription": "Afișează doar grupul curent, ascunde următorul.",
+        "showOnlyWhenPlaying": "Only show while playing",
+        "showOnlyWhenPlayingDescription": "Hide desktop lyrics when paused or not playing, with a fade effect.",
         "transparentBackgroundDescription": "Fundal transparent; dezactivarea afișează un fundal alb rotunjit.",
         "fontColor": "Versuri evidențiate · Culoarea textului",
         "fontColorDescription": "Versuri evidențiate · Aceste setări se aplică numai acestui rând.",
