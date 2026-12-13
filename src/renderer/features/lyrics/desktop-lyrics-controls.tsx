@@ -41,7 +41,7 @@ export const DesktopLyricsControls = ({
             setShowLockedHint(false);
             return;
         }
-        // Show the banner briefly, then leave only the compact unlock control.
+        // Show the banner briefly, then disappear entirely.
         setShowLockedHint(true);
         const timer = setTimeout(() => setShowLockedHint(false), 5000);
         return () => clearTimeout(timer);
@@ -63,8 +63,8 @@ export const DesktopLyricsControls = ({
                   }),
         );
     if (recovery) {
-        if (!locked) return null;
-        return showLockedHint ? (
+        if (!showLockedHint) return null;
+        return (
             <Group
                 className={styles.recovery}
                 gap="xs"
@@ -81,18 +81,6 @@ export const DesktopLyricsControls = ({
                     {t('desktopLyrics.unlockShort')}
                 </Button>
             </Group>
-        ) : (
-            <ActionIcon
-                aria-label={t('desktopLyrics.unlock')}
-                className={styles.recovery}
-                icon="lock"
-                iconProps={{ size: 'lg' }}
-                onClick={() => run(() => api.setLocked(false))}
-                size="sm"
-                stopsPropagation
-                tooltip={{ label: t('desktopLyrics.unlock'), openDelay: 0 }}
-                variant="subtle"
-            />
         );
     }
     if (iconOnly) {
