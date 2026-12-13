@@ -39,41 +39,37 @@ export const DesktopLyricsControls = ({
     const previousLocked = useRef(locked);
     const wasRestored = useRef(false);
     useEffect(() => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const stop = () => {
+            if (timer !== undefined) clearTimeout(timer);
+        };
         if (!recovery) {
             // Icon/button controls live outside the recovery banner path.
             setShowLockedHint(false);
             previousLocked.current = locked;
             wasRestored.current = restored;
-            return;
-        }
-        if (!restored) {
+        } else if (!restored) {
             // restore() has not resolved; the inherited lock may arrive before it does.
             setShowLockedHint(false);
             previousLocked.current = locked;
             wasRestored.current = false;
-            return;
-        }
-        if (!wasRestored.current) {
+        } else if (!wasRestored.current) {
             // First update after restore() is a baseline, not a lock action.
             setShowLockedHint(false);
             wasRestored.current = true;
             previousLocked.current = locked;
-            return;
-        }
-        if (!locked) {
+        } else if (!locked) {
             setShowLockedHint(false);
             previousLocked.current = false;
-            return;
-        }
-        if (!previousLocked.current) {
+        } else if (!previousLocked.current) {
             // Only a false -> true transition is a real lock action; show briefly.
             previousLocked.current = true;
             setShowLockedHint(true);
-            const timer = setTimeout(() => setShowLockedHint(false), 5000);
-            return () => clearTimeout(timer);
+            timer = setTimeout(() => setShowLockedHint(false), 5000);
+        } else {
+            previousLocked.current = true;
         }
-        previousLocked.current = true;
-        return;
+        return stop;
     }, [locked, recovery, restored]);
     if (!isElectron() || (recovery && !locked)) {
         return null;
